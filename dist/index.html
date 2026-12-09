@@ -501,7 +501,10 @@
 
     .lanyard-poster {
       position: relative;
-      background: #f4efe4;
+      background:
+        radial-gradient(120px 90px at 85% 10%, rgba(120, 100, 60, 0.09), transparent 70%),
+        radial-gradient(150px 110px at 6% 88%, rgba(120, 100, 60, 0.08), transparent 70%),
+        #f4efe4;
       color: #121520;
       border-radius: 11px;
       padding: 12px 12px 10px;
@@ -524,31 +527,59 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 4px;
+      margin-bottom: 2px;
       position: relative;
       z-index: 1;
     }
 
-    .poster-school {
-      font-family: var(--font-mono);
+    .poster-tag-junior {
+      font-family: var(--font-display);
+      font-size: 0.6rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      color: #f4efe4;
+      background: #141824;
+      padding: 4px 8px 3px;
+      border-radius: 3px;
+      transform: rotate(-2deg);
+    }
+
+    .poster-school-badge {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .poster-school-badge img {
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      object-fit: cover;
+      border: 1px solid rgba(18, 21, 32, 0.25);
+      display: block;
+    }
+
+    .poster-school-badge span {
+      font-family: var(--font-display);
       font-size: 0.58rem;
-      font-weight: 700;
+      font-weight: 800;
       color: #2c3548;
       letter-spacing: 0.04em;
-      text-align: right;
+      line-height: 1.2;
     }
 
-    .poster-headline {
+    .poster-dev-text {
       font-family: var(--font-display);
-      font-size: 2.02rem;
+      font-size: 2.45rem;
       font-weight: 800;
-      letter-spacing: -0.04em;
-      line-height: 0.92;
+      letter-spacing: -0.02em;
+      line-height: 1;
       color: #141824;
       text-align: center;
-      margin: 2px 0 8px;
+      white-space: nowrap;
+      margin: 4px 0 0;
       position: relative;
-      z-index: 1;
+      z-index: 0;
     }
 
     .poster-body-grid {
@@ -557,7 +588,7 @@
       gap: 6px;
       align-items: stretch;
       position: relative;
-      z-index: 1;
+      z-index: 2;
     }
 
     .poster-photo-frame {
@@ -567,6 +598,9 @@
       overflow: hidden;
       background: #d8d2c5;
       border: 1.5px solid #141824;
+      transform: rotate(-1.5deg);
+      margin-top: -14px;
+      z-index: 2;
     }
 
     .poster-photo-frame img {
@@ -578,22 +612,39 @@
       display: block;
     }
 
-    .poster-name-ribbon {
+    .poster-vertical-role {
       position: absolute;
-      left: 6px;
-      right: 6px;
-      bottom: 8px;
-      background: #11131a;
-      color: #f4efe4;
-      padding: 4px 7px;
+      right: 2px;
+      top: 50%;
+      transform: translateY(-50%) rotate(180deg);
+      writing-mode: vertical-rl;
+      font-family: var(--font-display);
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      color: #ffffff;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .poster-name-tape {
+      position: absolute;
+      left: -4px;
+      right: -4px;
+      bottom: 12px;
+      background: #fffdf4;
+      color: #141824;
+      padding: 5px 7px;
       font-family: var(--font-display);
       font-size: 0.72rem;
       font-weight: 800;
       letter-spacing: 0.05em;
       text-align: center;
       text-transform: uppercase;
-      border-radius: 3px;
+      transform: rotate(-2deg);
       box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
+      z-index: 3;
     }
 
     .poster-footer {
@@ -664,8 +715,8 @@
         width: 244px;
         margin-left: -122px;
       }
-      .poster-headline {
-        font-size: 1.82rem;
+      .poster-dev-text {
+        font-size: 2.15rem;
       }
       .hero-text-col {
         align-items: center;
@@ -1742,16 +1793,21 @@
                   <div class="lanyard-slot-hole" aria-hidden="true"></div>
                   <div class="lanyard-poster">
                     <div class="poster-top-meta">
-                      <span class="poster-school">SKB 25 • JAKARTA</span>
+                      <span class="poster-tag-junior">JUNIOR</span>
+                      <span class="poster-school-badge">
+                        <img src="logo-skb25.jpg" alt="Logo SKB 25" draggable="false" />
+                        <span>SKB 25<br />JAKARTA</span>
+                      </span>
                     </div>
 
-                    <div class="poster-headline">IKSAN</div>
+                    <div class="poster-dev-text" aria-hidden="true">DEVELOPER</div>
 
                     <div class="poster-body-grid">
                       <div class="poster-photo-frame">
                         <img src="foto.jpg" alt="Foto Iksan Maulana" draggable="false" />
-                        <div class="poster-name-ribbon">IKSAN MAULANA</div>
                       </div>
+                      <div class="poster-vertical-role" aria-hidden="true">PAKET C</div>
+                      <div class="poster-name-tape">IKSAN MAULANA</div>
                     </div>
 
                     <div class="poster-footer">
