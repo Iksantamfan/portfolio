@@ -966,50 +966,6 @@
     }
 
     /* Bagian Proyek */
-    .portfolio-tabs-wrap {
-      display: flex;
-      justify-content: center;
-      margin-bottom: 38px;
-    }
-
-    .portfolio-tablist {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 6px;
-      border-radius: 16px;
-      background: #181818;
-      border: 1px solid var(--col-border);
-    }
-
-    .portfolio-tab {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 11px 22px;
-      border-radius: 12px;
-      border: 0;
-      background: transparent;
-      color: var(--col-muted);
-      font-family: var(--font-display);
-      font-size: 0.94rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: background 0.22s ease, color 0.22s ease, box-shadow 0.22s ease;
-    }
-
-    .portfolio-tab:hover {
-      color: #fff;
-    }
-
-    .portfolio-tab[aria-selected="true"] {
-      background: var(--col-accent);
-      color: #1a0e00;
-    }
-
-    .portfolio-panel[hidden] {
-      display: none;
-    }
 
     .projects-grid {
       display: grid;
@@ -1290,57 +1246,6 @@
       color: var(--col-muted);
     }
 
-    /* Grid teknologi */
-    .tech-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 16px;
-    }
-
-    /* Tech stack dibuat daftar datar. */
-    .tech-card {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      padding: 22px 12px;
-      border-radius: 0;
-      background: transparent;
-      border: none;
-      border-bottom: 1px solid var(--col-border);
-      text-align: center;
-      transition: transform 0.24s ease;
-    }
-
-    .tech-card:hover {
-      transform: translateY(-3px);
-    }
-
-    .tech-icon {
-      width: 48px;
-      height: 48px;
-      border-radius: 14px;
-      display: grid;
-      place-items: center;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid var(--col-border);
-    }
-
-    .tech-name {
-      font-family: var(--font-display);
-      font-size: 0.98rem;
-      font-weight: 700;
-      color: var(--col-white);
-    }
-
-    /* Catatan jujur di bawah nama. */
-    .tech-learning-note {
-      color: var(--col-dim);
-      font-family: var(--font-mono);
-      font-size: 0.68rem;
-    }
 
     @media (max-width: 900px) {
       .projects-grid {
@@ -1349,16 +1254,9 @@
       .music-grid {
         grid-template-columns: 1fr;
       }
-      .tech-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-      }
     }
 
     @media (max-width: 560px) {
-      .tech-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 12px;
-      }
       .project-body {
         padding: 18px;
       }
@@ -1923,48 +1821,13 @@
     <section id="portfolio" class="section-block">
       <div class="container">
         <div class="section-header">
-          <h2 class="section-title">Karya &amp; Teknologi</h2>
+          <h2 class="section-title">Proyek</h2>
           <p class="section-subtitle">
             Dua website untuk kelas dan sekolah, satu aplikasi pribadi, dan satu channel YouTube.
           </p>
         </div>
 
-        <div class="portfolio-tabs-wrap">
-          <div class="portfolio-tablist" role="tablist" aria-label="Kategori Portfolio">
-            <button
-              type="button"
-              class="portfolio-tab"
-              role="tab"
-              id="tabProjects"
-              aria-selected="true"
-              aria-controls="panelProjects"
-            >
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect x="3" y="3" width="7" height="7" rx="1"></rect>
-                <rect x="14" y="3" width="7" height="7" rx="1"></rect>
-                <rect x="3" y="14" width="7" height="7" rx="1"></rect>
-                <rect x="14" y="14" width="7" height="7" rx="1"></rect>
-              </svg>
-              <span>Proyek</span>
-            </button>
-            <button
-              type="button"
-              class="portfolio-tab"
-              role="tab"
-              id="tabTech"
-              aria-selected="false"
-              aria-controls="panelTech"
-            >
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <polyline points="16 18 22 12 16 6"></polyline>
-                <polyline points="8 6 2 12 8 18"></polyline>
-              </svg>
-              <span>Teknologi</span>
-            </button>
-          </div>
-        </div>
-
-        <div id="panelProjects" class="portfolio-panel" role="tabpanel" aria-labelledby="tabProjects">
+        <div class="projects-wrap">
           <div class="projects-grid">
             <!-- 1. KelasX -->
             <article class="project-card project-card--featured">
@@ -1978,10 +1841,9 @@
                   Website kelas untuk 23 teman sekelas: jadwal, pengumuman, kas, dan AI chat untuk tanya tugas.
                 </p>
                 <div class="project-tags">
-                  <span class="project-tag">Jadwal</span>
-                  <span class="project-tag">Pengumuman</span>
-                  <span class="project-tag">Kas</span>
-                  <span class="project-tag">AI Chat</span>
+                  <span class="project-tag">React</span>
+                  <span class="project-tag">TypeScript</span>
+                  <span class="project-tag">Supabase</span>
                 </div>
                 <div class="project-footer">
                   <a href="https://kelasx.my.id" target="_blank" rel="noopener noreferrer" class="project-demo-btn">
@@ -2003,10 +1865,9 @@
                   Website resmi sekolah, diminta langsung sama wali kelas. Pengumuman, jadwal 210 pertemuan, struktur organisasi, dan prestasi, buat 187 siswa Paket A, B, dan C.
                 </p>
                 <div class="project-tags">
-                  <span class="project-tag">Pengumuman</span>
-                  <span class="project-tag">Jadwal</span>
-                  <span class="project-tag">Struktur</span>
-                  <span class="project-tag">Prestasi</span>
+                  <span class="project-tag">React</span>
+                  <span class="project-tag">TypeScript</span>
+                  <span class="project-tag">Supabase</span>
                 </div>
                 <div class="project-footer">
                   <a href="https://skb25.my.id" target="_blank" rel="noopener noreferrer" class="project-demo-btn">
@@ -2028,8 +1889,8 @@
                   Aplikasi yang saya pakai sendiri untuk mencatat rutinitas, target belajar, catatan, dan progres kerja.
                 </p>
                 <div class="project-tags">
-                  <span class="project-tag">Produktivitas</span>
-                  <span class="project-tag">Web App</span>
+                  <span class="project-tag">Next.js</span>
+                  <span class="project-tag">Supabase</span>
                   <span class="project-tag">Vercel</span>
                 </div>
                 <div class="project-footer">
@@ -2052,9 +1913,9 @@
                   Channel YouTube saya. Shorts berseri soal pulau kosong, setiap bagian endingnya voting, penonton yang menentukan lanjutannya. Ada juga video panjang.
                 </p>
                 <div class="project-tags">
+                  <span class="project-tag">Remotion</span>
+                  <span class="project-tag">ElevenLabs</span>
                   <span class="project-tag">YouTube</span>
-                  <span class="project-tag">Shorts</span>
-                  <span class="project-tag">Video Panjang</span>
                 </div>
                 <div class="project-footer">
                   <a href="https://youtube.com/@BayangkanAjaID" target="_blank" rel="noopener noreferrer" class="project-demo-btn">
@@ -2072,131 +1933,6 @@
           </div>
         </div>
 
-        <div id="panelTech" class="portfolio-panel" role="tabpanel" aria-labelledby="tabTech" hidden>
-          <div class="tech-grid">
-            <div class="tech-card">
-              <div class="tech-icon" aria-hidden="true">
-                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="1.6">
-                  <circle cx="12" cy="12" r="2.2" fill="#38bdf8"></circle>
-                  <ellipse cx="12" cy="12" rx="10" ry="4"></ellipse>
-                  <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"></ellipse>
-                  <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"></ellipse>
-                </svg>
-              </div>
-              <span class="tech-name">React</span>
-            </div>
-
-            <div class="tech-card">
-              <div class="tech-icon" aria-hidden="true">
-                <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
-                  <rect x="2" y="2" width="20" height="20" rx="4" fill="#3178c6"></rect>
-                  <text x="12" y="16" text-anchor="middle" fill="#fff" font-family="'Plus Jakarta Sans', sans-serif" font-size="10" font-weight="800">TS</text>
-                </svg>
-              </div>
-              <span class="tech-name">TypeScript</span>
-            </div>
-
-            <div class="tech-card">
-              <div class="tech-icon" aria-hidden="true">
-                <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
-                  <rect x="2" y="2" width="20" height="20" rx="4" fill="#eab308"></rect>
-                  <text x="12" y="16" text-anchor="middle" fill="#111827" font-family="'Plus Jakarta Sans', sans-serif" font-size="10" font-weight="800">JS</text>
-                </svg>
-              </div>
-              <span class="tech-name">JavaScript</span>
-            </div>
-
-            <div class="tech-card">
-              <div class="tech-icon" aria-hidden="true">
-                <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
-                  <path d="M4 3h16l-1.5 16L12 21l-6.5-2L4 3Z" fill="#e34f26"></path>
-                  <text x="12" y="15" text-anchor="middle" fill="#fff" font-family="'Plus Jakarta Sans', sans-serif" font-size="8.5" font-weight="800">5</text>
-                </svg>
-              </div>
-              <span class="tech-name">HTML5</span>
-            </div>
-
-            <div class="tech-card">
-              <div class="tech-icon" aria-hidden="true">
-                <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
-                  <path d="M4 3h16l-1.5 16L12 21l-6.5-2L4 3Z" fill="#2563eb"></path>
-                  <text x="12" y="15" text-anchor="middle" fill="#fff" font-family="'Plus Jakarta Sans', sans-serif" font-size="8.5" font-weight="800">3</text>
-                </svg>
-              </div>
-              <span class="tech-name">CSS3</span>
-            </div>
-
-            <div class="tech-card">
-              <div class="tech-icon" aria-hidden="true">
-                <svg width="26" height="26" viewBox="0 0 24 24" fill="#38bdf8">
-                  <path d="M12 6c-2.67 0-4.33 1.33-5 4 1-1.33 2.17-1.83 3.5-1.5.76.19 1.3.74 1.9 1.35.98 1 2.12 2.15 4.6 2.15 2.67 0 4.33-1.33 5-4-1 1.33-2.17 1.83-3.5 1.5-.76-.19-1.3-.74-1.9-1.35C15.62 7.15 14.48 6 12 6Zm-5 6c-2.67 0-4.33 1.33-5 4 1-1.33 2.17-1.83 3.5-1.5.76.19 1.3.74 1.9 1.35.98 1 2.12 2.15 4.6 2.15 2.67 0 4.33-1.33 5-4-1 1.33-2.17 1.83-3.5 1.5-.76-.19-1.3-.74-1.9-1.35C10.62 13.15 9.48 12 7 12Z"/>
-                </svg>
-              </div>
-              <span class="tech-name">Tailwind CSS</span>
-            </div>
-
-            <div class="tech-card">
-              <div class="tech-icon" aria-hidden="true">
-                <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
-                  <path d="M13.5 2 5 13h7l-1.5 9L19 11h-7l1.5-9Z" fill="#10b981"></path>
-                </svg>
-              </div>
-              <span class="tech-name">Supabase</span>
-            </div>
-
-            <div class="tech-card">
-              <div class="tech-icon" aria-hidden="true">
-                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#f97316" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <circle cx="6" cy="6" r="2.5"></circle>
-                  <circle cx="18" cy="8" r="2.5"></circle>
-                  <circle cx="6" cy="18" r="2.5"></circle>
-                  <path d="M6 8.5v7"></path>
-                  <path d="M15.5 8H10a4 4 0 0 0-4 4"></path>
-                </svg>
-              </div>
-              <span class="tech-name">Git</span>
-            </div>
-
-            <div class="tech-card">
-              <div class="tech-icon" aria-hidden="true">
-                <svg width="26" height="26" viewBox="0 0 24 24" fill="#f0f0ff">
-                  <path d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.04c-3.34.73-4.04-1.61-4.04-1.61-.55-1.38-1.33-1.75-1.33-1.75-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5 1 .1-.78.42-1.3.76-1.6-2.66-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.12-3.17 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6.02 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.65.25 2.87.12 3.17.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.62-5.49 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.82.58A12 12 0 0 0 12 .5Z"/>
-                </svg>
-              </div>
-              <span class="tech-name">GitHub</span>
-            </div>
-
-            <div class="tech-card">
-              <div class="tech-icon" aria-hidden="true">
-                <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
-                  <path d="M12 21 3 5h18l-9 16Z" fill="#a855f7" opacity="0.35" stroke="#c084fc" stroke-width="1.8" stroke-linejoin="round"></path>
-                  <path d="M12 14 9 7h6l-3 7Z" fill="#facc15"></path>
-                </svg>
-              </div>
-              <span class="tech-name">Vite</span>
-            </div>
-
-            <div class="tech-card">
-              <div class="tech-icon" aria-hidden="true">
-                <svg width="26" height="26" viewBox="0 0 24 24" fill="#f0f0ff">
-                  <path d="M12 4 21 19H3L12 4Z"/>
-                </svg>
-              </div>
-              <span class="tech-name">Vercel</span>
-            </div>
-
-            <div class="tech-card">
-              <div class="tech-icon" aria-hidden="true">
-                <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
-                  <path d="M12 3c-3.2 0-4 1.4-4 3.2V9h5v1H6.5C4.5 10 3 11.4 3 14s1.5 4 3.5 4H8v-2.4c0-1.7 1.3-3.1 3-3.1h4c1.6 0 2.8-1.2 2.8-2.8V6.2C17.8 4.4 15.2 3 12 3Z" fill="#3b82f6"></path>
-                  <path d="M12 21c3.2 0 4-1.4 4-3.2V15h-5v-1h6.5c2 0 3.5-1.4 3.5-4s-1.5-4-3.5-4H16v2.4c0 1.7-1.3 3.1-3 3.1H9c-1.6 0-2.8 1.2-2.8 2.8v3.5C6.2 19.6 8.8 21 12 21Z" fill="#facc15"></path>
-                </svg>
-              </div>
-              <span class="tech-name">Python</span>
-              <span class="tech-learning-note">lagi dipelajari</span>
-            </div>
-          </div>
-        </div>
       </div>
     </section>
 
@@ -2660,26 +2396,6 @@
         morphBtn.addEventListener('click', handleManualMorph);
       }
 
-      /* Tab Proyek / Teknologi */
-      const tabProjects = document.getElementById('tabProjects');
-      const tabTech = document.getElementById('tabTech');
-      const panelProjects = document.getElementById('panelProjects');
-      const panelTech = document.getElementById('panelTech');
-
-      function selectPortfolioTab(tabName) {
-        const isProjects = tabName === 'projects';
-        if (tabProjects && tabTech && panelProjects && panelTech) {
-          tabProjects.setAttribute('aria-selected', String(isProjects));
-          tabTech.setAttribute('aria-selected', String(!isProjects));
-          panelProjects.hidden = !isProjects;
-          panelTech.hidden = isProjects;
-        }
-      }
-
-      if (tabProjects && tabTech) {
-        tabProjects.addEventListener('click', () => selectPortfolioTab('projects'));
-        tabTech.addEventListener('click', () => selectPortfolioTab('tech'));
-      }
 
       /* Salin email dan form kontak mailto */
       const copyEmailBtn = document.getElementById('copyEmailBtn');
