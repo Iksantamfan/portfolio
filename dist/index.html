@@ -1377,91 +1377,104 @@
     }
 
     .music-card {
-      display: flex;
-      gap: 18px;
-      padding: 20px;
-      border-radius: 22px;
-      background: linear-gradient(145deg, rgba(15, 22, 42, 0.9), rgba(7, 11, 26, 0.94));
+      padding: 16px;
+      border-radius: 16px;
+      background: var(--col-surface);
       border: 1px solid var(--col-border);
-      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.4);
+    }
+
+    .music-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .music-artwork-link {
+      flex-shrink: 0;
+      line-height: 0;
     }
 
     .music-artwork {
-      width: 120px;
-      height: 120px;
-      border-radius: 14px;
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
       object-fit: cover;
-      flex-shrink: 0;
     }
 
     .music-info {
       min-width: 0;
-      display: flex;
-      flex-direction: column;
       flex: 1;
     }
 
     .music-title {
       margin: 0;
       font-family: var(--font-display);
-      font-size: 1.15rem;
+      font-size: 1rem;
       font-weight: 800;
       color: var(--col-white);
       letter-spacing: -0.02em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .music-artist {
-      margin: 3px 0 0;
-      color: var(--col-muted);
-      font-size: 0.94rem;
-    }
-
-    .music-album {
       margin: 2px 0 0;
-      color: var(--col-dim);
-      font-size: 0.84rem;
-    }
-
-    .music-actions {
-      margin-top: auto;
-      padding-top: 14px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px 16px;
+      color: var(--col-muted);
+      font-size: 0.88rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .music-play-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 9px 16px;
-      border-radius: 12px;
-      background: transparent;
-      border: 1px solid var(--col-border-strong);
-      color: var(--col-white);
-      font-size: 0.86rem;
-      font-weight: 600;
+      flex-shrink: 0;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      border: none;
+      background: var(--col-accent);
+      color: #fff;
+      font-size: 1.05rem;
       font-family: inherit;
       cursor: pointer;
-      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.2s ease;
     }
 
-    .music-play-btn:hover,
-    .music-play-btn.is-playing {
-      border-color: var(--col-accent);
-      color: var(--col-accent-light);
+    .music-play-btn:hover {
+      opacity: 0.9;
     }
 
-    .music-apple-link {
-      font-size: 0.86rem;
+    .music-progress {
+      margin-top: 12px;
+    }
+
+    .music-progress[hidden] {
+      display: none;
+    }
+
+    .music-progress-track {
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      overflow: hidden;
+    }
+
+    .music-progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: var(--col-accent);
+    }
+
+    .music-progress-time {
+      margin: 6px 0 0;
+      font-size: 0.78rem;
+      font-weight: 600;
       color: var(--col-muted);
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
-
-    .music-apple-link:hover {
-      color: var(--col-accent-light);
     }
 
     /* Tech Stack Grid */
@@ -1536,13 +1549,6 @@
       }
       .project-body {
         padding: 18px;
-      }
-      .music-card {
-        padding: 16px;
-      }
-      .music-artwork {
-        width: 96px;
-        height: 96px;
       }
     }
 
@@ -2510,34 +2516,40 @@
 
         <div class="music-grid">
           <article class="music-card">
-            <img class="music-artwork" src="https://is1-ssl.mzstatic.com/image/thumb/Music123/v4/33/68/20/33682093-8cf9-de01-1239-00f492ca5f00/cover.jpg/600x600bb.jpg" alt="Artwork album Lalu Biru - Single" loading="lazy">
-            <div class="music-info">
-              <h3 class="music-title">Lalu Biru</h3>
-              <p class="music-artist">Eleanor Whisper</p>
-              <p class="music-album">Lalu Biru - Single</p>
-              <div class="music-actions">
-                <button type="button" class="music-play-btn" data-preview="https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/8d/43/0c/8d430cc7-8fab-1eae-e9e0-3227a2578d51/mzaf_16567822412814729017.plus.aac.p.m4a">
-                  <span class="music-play-icon" aria-hidden="true">&#9654;</span>
-                  <span class="music-play-label">Putar Pratinjau</span>
-                </button>
-                <a class="music-apple-link" href="https://music.apple.com/id/album/lalu-biru/1663982325?i=1663982820&uo=4" target="_blank" rel="noopener noreferrer">Buka di Apple Music</a>
+            <div class="music-row">
+              <a class="music-artwork-link" href="https://music.apple.com/id/album/lalu-biru/1663982325?i=1663982820&uo=4" target="_blank" rel="noopener noreferrer" aria-label="Buka Lalu Biru di Apple Music">
+                <img class="music-artwork" src="https://is1-ssl.mzstatic.com/image/thumb/Music123/v4/33/68/20/33682093-8cf9-de01-1239-00f492ca5f00/cover.jpg/600x600bb.jpg" alt="Artwork album Lalu Biru - Single" loading="lazy">
+              </a>
+              <div class="music-info">
+                <h3 class="music-title">Lalu Biru</h3>
+                <p class="music-artist">Eleanor Whisper</p>
               </div>
+              <button type="button" class="music-play-btn" data-preview="https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/8d/43/0c/8d430cc7-8fab-1eae-e9e0-3227a2578d51/mzaf_16567822412814729017.plus.aac.p.m4a" aria-label="Putar pratinjau lagu Lalu Biru">
+                <span class="music-play-icon" aria-hidden="true">&#9654;</span>
+              </button>
+            </div>
+            <div class="music-progress" hidden>
+              <div class="music-progress-track"><div class="music-progress-fill"></div></div>
+              <p class="music-progress-time">0:00 / 0:30</p>
             </div>
           </article>
 
           <article class="music-card">
-            <img class="music-artwork" src="https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/f8/fc/2f/f8fc2fa8-1035-63c5-d8d3-6678452711d8/575.jpg/600x600bb.jpg" alt="Artwork album Panasea - Single" loading="lazy">
-            <div class="music-info">
-              <h3 class="music-title">Panasea</h3>
-              <p class="music-artist">rumahsakit</p>
-              <p class="music-album">Panasea - Single</p>
-              <div class="music-actions">
-                <button type="button" class="music-play-btn" data-preview="https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/94/70/a5/9470a5da-3e32-3d3c-5a3e-36ae1cc9bdeb/mzaf_5630249420512697493.plus.aac.p.m4a">
-                  <span class="music-play-icon" aria-hidden="true">&#9654;</span>
-                  <span class="music-play-label">Putar Pratinjau</span>
-                </button>
-                <a class="music-apple-link" href="https://music.apple.com/id/album/panasea/1773796762?i=1773796764&uo=4" target="_blank" rel="noopener noreferrer">Buka di Apple Music</a>
+            <div class="music-row">
+              <a class="music-artwork-link" href="https://music.apple.com/id/album/panasea/1773796762?i=1773796764&uo=4" target="_blank" rel="noopener noreferrer" aria-label="Buka Panasea di Apple Music">
+                <img class="music-artwork" src="https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/f8/fc/2f/f8fc2fa8-1035-63c5-d8d3-6678452711d8/575.jpg/600x600bb.jpg" alt="Artwork album Panasea - Single" loading="lazy">
+              </a>
+              <div class="music-info">
+                <h3 class="music-title">Panasea</h3>
+                <p class="music-artist">rumahsakit</p>
               </div>
+              <button type="button" class="music-play-btn" data-preview="https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/94/70/a5/9470a5da-3e32-3d3c-5a3e-36ae1cc9bdeb/mzaf_5630249420512697493.plus.aac.p.m4a" aria-label="Putar pratinjau lagu Panasea">
+                <span class="music-play-icon" aria-hidden="true">&#9654;</span>
+              </button>
+            </div>
+            <div class="music-progress" hidden>
+              <div class="music-progress-track"><div class="music-progress-fill"></div></div>
+              <p class="music-progress-time">0:00 / 0:30</p>
             </div>
           </article>
         </div>
@@ -3141,14 +3153,22 @@
       const previewPlayer = document.getElementById('musicPreviewPlayer');
       const playButtons = Array.from(document.querySelectorAll('.music-play-btn'));
 
+      function formatWaktu(detik) {
+        if (!Number.isFinite(detik) || detik <= 0) return '0:00';
+        const m = Math.floor(detik / 60);
+        const s = Math.floor(detik % 60);
+        return m + ':' + String(s).padStart(2, '0');
+      }
+
       function resetPlayButtons(except) {
         playButtons.forEach((btn) => {
           if (btn === except) return;
           btn.classList.remove('is-playing');
-          const label = btn.querySelector('.music-play-label');
           const icon = btn.querySelector('.music-play-icon');
-          if (label) label.textContent = 'Putar Pratinjau';
           if (icon) icon.textContent = '\u25B6';
+          const card = btn.closest('.music-card');
+          const progress = card ? card.querySelector('.music-progress') : null;
+          if (progress) progress.hidden = true;
         });
       }
 
@@ -3157,13 +3177,18 @@
           btn.addEventListener('click', () => {
             const src = btn.getAttribute('data-preview');
             if (!src) return;
-            const label = btn.querySelector('.music-play-label');
             const icon = btn.querySelector('.music-play-icon');
+            const card = btn.closest('.music-card');
+            const progress = card ? card.querySelector('.music-progress') : null;
+            const fill = card ? card.querySelector('.music-progress-fill') : null;
+            const time = card ? card.querySelector('.music-progress-time') : null;
+            const judul = card ? card.querySelector('.music-title') : null;
+            const namaLagu = judul ? judul.textContent : 'lagu';
             const isCurrent = previewPlayer.getAttribute('src') === src;
             if (isCurrent && !previewPlayer.paused) {
               previewPlayer.pause();
               btn.classList.remove('is-playing');
-              if (label) label.textContent = 'Putar Pratinjau';
+              btn.setAttribute('aria-label', 'Putar pratinjau lagu ' + namaLagu);
               if (icon) icon.textContent = '\u25B6';
               return;
             }
@@ -3171,13 +3196,30 @@
             if (!isCurrent) previewPlayer.setAttribute('src', src);
             previewPlayer.play().catch(() => {
               btn.classList.remove('is-playing');
-              if (label) label.textContent = 'Putar Pratinjau';
+              btn.setAttribute('aria-label', 'Putar pratinjau lagu ' + namaLagu);
               if (icon) icon.textContent = '\u25B6';
+              if (progress) progress.hidden = true;
             });
             btn.classList.add('is-playing');
-            if (label) label.textContent = 'Jeda';
+            btn.setAttribute('aria-label', 'Jeda pratinjau lagu ' + namaLagu);
             if (icon) icon.textContent = '\u275A\u275A';
+            if (progress) progress.hidden = false;
+            if (fill) fill.style.width = '0%';
+            if (time) time.textContent = '0:00 / ' + formatWaktu(previewPlayer.duration);
           });
+        });
+
+        previewPlayer.addEventListener('timeupdate', () => {
+          const src = previewPlayer.getAttribute('src');
+          const btn = playButtons.find((b) => b.getAttribute('data-preview') === src);
+          if (!btn) return;
+          const card = btn.closest('.music-card');
+          const fill = card ? card.querySelector('.music-progress-fill') : null;
+          const time = card ? card.querySelector('.music-progress-time') : null;
+          if (previewPlayer.duration > 0 && fill) {
+            fill.style.width = Math.min(100, (previewPlayer.currentTime / previewPlayer.duration) * 100) + '%';
+          }
+          if (time) time.textContent = formatWaktu(previewPlayer.currentTime) + ' / ' + formatWaktu(previewPlayer.duration);
         });
 
         previewPlayer.addEventListener('ended', () => resetPlayButtons(null));
