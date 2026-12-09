@@ -1,0 +1,91 @@
+TEKS WEBSITE PORTOFOLIO — https://iksantamfan.github.io/portfolio/
+(Disalin dari file live, 10 Des 2026. Kartu lanyard di hero adalah gambar, teksnya ada di dalam gambar.)
+## Navigasi
+- Iksan Maulana | Portofolio Web Developer
+- Iksan Maulana
+- Beranda
+- Tentang
+- Proyek
+- Kontak
+
+## Hero
+- IKSAN MAULANA
+- Web developer dan pembuat channel BayangkanAja
+- Saya bikin website yang beneran dipakai orang, bukan cuma pajangan. Teman sekelas saya pakai KelasX, satu sekolah pakai website SKB 25. Kalau ada yang rusak atau kurang, saya yang benerin sendiri.
+- Lihat Proyek
+- Hubungi Saya
+
+## Tentang
+- Saya Iksan, seorang aspiring developer yang memiliki ketertarikan pada pengembangan web dan teknologi kecerdasan buatan (AI).
+- Saya senang mengeksplorasi ide, mempelajari teknologi baru, dan mengubahnya menjadi produk digital yang fungsional. Dalam prosesnya, saya terbiasa terlibat mulai dari merancang konsep, menentukan fitur, mengelola database, hingga mengembangkan dan menguji aplikasi.
+- Bagi saya, teknologi bukan sekadar sesuatu untuk dipelajari, tetapi juga alat untuk menciptakan solusi nyata. Saat ini, saya terus mengembangkan kemampuan di bidang software development dengan tujuan menjadi seorang AI Engineer.
+- Pendidikan
+- SKB 25 Jakarta Selatan
+- Paket C (Kelas X)
+- 2025 sampai sekarang
+- Paket B
+- MI Al-Hikmah
+- Kalibata, Jakarta Selatan
+- Pengalaman
+- Web Developer
+- KelasX & SKB 25, website kelas & website resmi sekolah
+- Content Creator
+- BayangkanAja, channel YouTube, Shorts & video panjang
+
+## Proyek
+- Dua website untuk kelas dan sekolah, satu aplikasi pribadi, dan satu channel YouTube.
+- KelasX
+- kelasx.my.id
+- Saya bikin KelasX biar teman sekelas nggak perlu nanya-nanya lagi di grup WA. Jadwal, pengumuman, sama kas, semuanya ada di satu tempat dan langsung ke-update. Kalau ada yang belum ngerti tugas, tinggal tanya lewat AI chat, jawabannya udah pakai rumus yang rapi. Kas juga transparan, siapa yang udah bayar iuran kelihatan semua.
+- React
+- TypeScript
+- Supabase
+- Buka Website
+- SKB 25
+- skb25.my.id
+- Saya bikin website SKB 25 biar semua info sekolah ngumpul di satu tempat. Guru sama staf tinggal update pengumuman, jadwal, sama prestasi dari dashboard, terus siswa sama orang tua tinggal buka websitenya, nggak perlu nanya-nanya ke sekolah lagi. Pengumuman yang penting langsung kelihatan di beranda, jadwal pelajaran tiap paket udah lengkap, dan kalau mau presensi tinggal klik, langsung ke halaman presensi.
+- LIFEOS
+- lifeos-two-theta.vercel.app
+- Aplikasi yang saya pakai sendiri untuk mencatat rutinitas, target belajar, catatan, dan progres kerja.
+- Next.js
+- Vercel
+- BayangkanAja
+- YouTube · @BayangkanAjaID
+- Channel YouTube saya. Shorts berseri soal pulau kosong, setiap bagian endingnya voting, penonton yang menentukan lanjutannya. Ada juga video panjang.
+- Remotion
+- ElevenLabs
+- YouTube
+- Lihat Channel
+- Part 3 Pulau Kosong:
+- Instagram
+- TikTok
+
+## Musik
+- Musik
+- Yang sering saya putar: Lalu Biru (Eleanor Whisper) dan Panasea (rumahsakit).
+- Lalu Biru
+- Eleanor Whisper
+- ▶
+- 0:00 / 0:30
+- Panasea
+- rumahsakit
+
+## Kontak
+- Mau membuat website untuk kelas, sekolah, atau usaha kecil? Email saya di bawah, biasanya saya balas cepat.
+- Isi form di sebelah, nanti langsung kebuka aplikasi email di HP atau laptopmu.
+- Email
+- iksanmaulana5411@gmail.com
+- Salin
+- Lokasi
+- Jakarta, Indonesia
+- Status
+- Terbuka untuk proyek & magang
+- GitHub
+- Nama
+- Subjek
+- Pesan
+- Kirim via Email
+
+## Footer
+- Iksan Maulana Dibangun dengan bantuan AI.
+- © 2026 Iksan Maulana, SKB 25 Jakarta.
