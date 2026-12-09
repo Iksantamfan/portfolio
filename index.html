@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0f0f0f" />
+  <meta name="theme-color" content="#050510" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f0f0f'/%3E%3Crect x='4' y='4' width='56' height='56' rx='14' fill='%23FF7A00' fill-opacity='0.22' stroke='%23FF9E45' stroke-width='3'/%3E%3Ctext x='32' y='41' text-anchor='middle' fill='%23F5F5F5' font-family='sans-serif' font-size='26' font-weight='800'%3EIM%3C/text%3E%3C/svg%3E" />
   <title>Iksan Maulana | Portofolio Web Developer</title>
   <meta
@@ -18,17 +18,17 @@
   />
   <style>
     :root {
-      --col-bg: #0f0f0f;
-      --col-bg2: #141414;
-      --col-surface: #181818;
-      --col-surface-solid: #181818;
+      --col-bg: #050510;
+      --col-bg2: #07071a;
+      --col-surface: #0b1122;
+      --col-surface-solid: #0b1122;
       /* Satu aksen: oranye brand Iksan (BayangkanAja). */
       --col-accent: #FF7A00;
       --col-accent-light: #FF9E45;
       --col-accent-pale: #FFB37A;
       --col-white: #F5F5F5;
-      --col-muted: #A3A3A3;
-      --col-dim: #737373;
+      --col-muted: #C0C0DC;
+      --col-dim: #8a8aa8;
       --col-border: rgba(255, 255, 255, 0.08);
       --col-border-strong: rgba(255, 255, 255, 0.16);
       --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
@@ -76,7 +76,7 @@
       width: 7px;
     }
     ::-webkit-scrollbar-track {
-      background: #0f0f0f;
+      background: #050510;
     }
     ::-webkit-scrollbar-thumb {
       background: rgba(255, 122, 0, 0.45);
@@ -91,6 +91,126 @@
       position: relative;
       z-index: 3;
       width: 100%;
+    }
+
+    /* Latar ambient ala alfari.my.id: orb biru, starfield, meteor, glow ikut kursor. */
+    .ambient-orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(85px);
+      opacity: 0.52;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .ambient-orb--one {
+      width: clamp(260px, 34vw, 520px);
+      height: clamp(260px, 34vw, 520px);
+      top: 4%;
+      left: -10%;
+      background: radial-gradient(circle, rgba(44, 103, 237, 0.42), transparent 72%);
+    }
+
+    .ambient-orb--two {
+      width: clamp(240px, 30vw, 460px);
+      height: clamp(240px, 30vw, 460px);
+      top: 32%;
+      right: -12%;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.25), transparent 72%);
+    }
+
+    .ambient-orb--three {
+      width: clamp(220px, 28vw, 420px);
+      height: clamp(220px, 28vw, 420px);
+      bottom: -14%;
+      left: 28%;
+      background: radial-gradient(circle, rgba(236, 72, 153, 0.14), transparent 72%);
+    }
+
+    #starfield {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .meteor-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .meteor {
+      position: absolute;
+      width: 150px;
+      height: 2px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, transparent 0%, rgba(115, 176, 255, 0.25) 38%, rgba(224, 242, 254, 0.95) 100%);
+      box-shadow: 0 0 10px rgba(60, 132, 246, 0.55);
+      opacity: 0;
+      transform: rotate(35deg);
+      animation: meteor-fall var(--dur, 6s) linear var(--delay, 0s) infinite;
+    }
+
+    .meteor::after {
+      content: '';
+      position: absolute;
+      right: 0;
+      top: 50%;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: #fff;
+      transform: translateY(-50%);
+      box-shadow: 0 0 8px 2px rgba(56, 189, 248, 0.85);
+    }
+
+    @keyframes meteor-fall {
+      0% { opacity: 0; transform: translate3d(-120px, -90px, 0) rotate(35deg); }
+      8% { opacity: 0.9; }
+      38% { opacity: 0.75; }
+      50% { opacity: 0; transform: translate3d(520px, 360px, 0) rotate(35deg); }
+      100% { opacity: 0; transform: translate3d(520px, 360px, 0) rotate(35deg); }
+    }
+
+    /* Glow biru yang ngikutin kursor, kayak di alfari.my.id */
+    .cursor-glow {
+      position: fixed;
+      width: 520px;
+      height: 520px;
+      left: 0;
+      top: 0;
+      margin-left: -260px;
+      margin-top: -260px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(44, 103, 237, 0.13), transparent 65%);
+      pointer-events: none;
+      z-index: 1;
+      transform: translate3d(var(--mx, 50vw), var(--my, 30vh), 0);
+    }
+
+    /* Denyut halus di belakang hero */
+    .hero-glow {
+      position: absolute;
+      width: min(640px, 90vw);
+      height: min(640px, 90vw);
+      right: -8%;
+      top: -12%;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(44, 103, 237, 0.22), transparent 65%);
+      filter: blur(40px);
+      pointer-events: none;
+      z-index: 0;
+      animation: hero-pulse 6s ease-in-out infinite;
+    }
+
+    @keyframes hero-pulse {
+      0%, 100% { opacity: 0.55; transform: scale(1); }
+      50% { opacity: 0.9; transform: scale(1.07); }
     }
 
     .container {
@@ -1353,10 +1473,24 @@
 
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
+      .ambient-orb, .meteor-layer, .cursor-glow { display: none; }
+      .hero-glow { animation: none; }
     }
   </style>
 </head>
 <body>
+  <div class="ambient-orb ambient-orb--one" aria-hidden="true"></div>
+  <div class="ambient-orb ambient-orb--two" aria-hidden="true"></div>
+  <div class="ambient-orb ambient-orb--three" aria-hidden="true"></div>
+  <canvas id="starfield" aria-hidden="true"></canvas>
+  <div class="meteor-layer" aria-hidden="true">
+    <span class="meteor" style="top: 6%; left: 14%; --dur: 5.5s; --delay: 0.4s;"></span>
+    <span class="meteor" style="top: 16%; left: 52%; --dur: 6.8s; --delay: 2.1s;"></span>
+    <span class="meteor" style="top: 2%; left: 74%; --dur: 5.9s; --delay: 3.7s;"></span>
+    <span class="meteor" style="top: 34%; left: 6%; --dur: 7.4s; --delay: 1.3s;"></span>
+    <span class="meteor" style="top: 26%; left: 36%; --dur: 6.2s; --delay: 4.9s;"></span>
+  </div>
+  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
   <header class="navbar-root" id="navbarRoot">
     <nav class="navbar-pill" aria-label="Navigasi utama">
       <a href="#home" class="navbar-brand">Iksan Maulana</a>
@@ -1395,6 +1529,7 @@
   <main class="page-shell">
     <!-- Bagian hero -->
     <section id="home" class="hero-section">
+      <div class="hero-glow" aria-hidden="true"></div>
       <div class="container">
         <div class="hero-grid">
           <div class="hero-text-col" id="heroTextCol">
@@ -1897,6 +2032,65 @@
   <script>
     (() => {
       'use strict';
+
+      /* Starfield + glow ikut kursor, ala alfari.my.id */
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const canvas = document.getElementById('starfield');
+      const ctx = canvas ? canvas.getContext('2d') : null;
+      let stars = [];
+      let starW = 0;
+      let starH = 0;
+
+      function initStars() {
+        if (!canvas || !ctx) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        starW = window.innerWidth;
+        starH = window.innerHeight;
+        canvas.width = Math.floor(starW * dpr);
+        canvas.height = Math.floor(starH * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        const count = Math.min(130, Math.max(60, Math.floor((starW * starH) / 14000)));
+        stars = Array.from({ length: count }, () => ({
+          x: Math.random() * starW,
+          y: Math.random() * starH,
+          r: Math.random() * 1.45 + 0.35,
+          alpha: Math.random() * 0.65 + 0.2,
+          phase: Math.random() * Math.PI * 2,
+          speed: Math.random() * 0.015 + 0.006,
+          tint: Math.random() > 0.78 ? 'rgba(147, 197, 253,' : 'rgba(240, 240, 255,',
+        }));
+      }
+
+      function renderStars() {
+        if (!ctx) return;
+        ctx.clearRect(0, 0, starW, starH);
+        for (let i = 0; i < stars.length; i++) {
+          const s = stars[i];
+          s.phase += s.speed;
+          const a = reduceMotion
+            ? s.alpha
+            : Math.max(0.12, Math.min(0.95, s.alpha + Math.sin(s.phase) * 0.25));
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fillStyle = `${s.tint} ${a.toFixed(3)})`;
+          ctx.fill();
+        }
+        if (!reduceMotion) {
+          requestAnimationFrame(renderStars);
+        }
+      }
+
+      initStars();
+      renderStars();
+      window.addEventListener('resize', initStars);
+
+      const cursorGlow = document.getElementById('cursorGlow');
+      if (cursorGlow && window.matchMedia('(pointer: fine)').matches && !reduceMotion) {
+        window.addEventListener('pointermove', (e) => {
+          cursorGlow.style.setProperty('--mx', e.clientX + 'px');
+          cursorGlow.style.setProperty('--my', e.clientY + 'px');
+        }, { passive: true });
+      }
 
       /* Navbar dan penanda section aktif */
       const navbarRoot = document.getElementById('navbarRoot');
