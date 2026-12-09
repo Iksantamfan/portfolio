@@ -4,11 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#050510" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23050510'/%3E%3Crect x='4' y='4' width='56' height='56' rx='14' fill='%232C67ED' fill-opacity='0.22' stroke='%233C84F6' stroke-width='3'/%3E%3Ctext x='32' y='41' text-anchor='middle' fill='%23F0F0FF' font-family='sans-serif' font-size='26' font-weight='800'%3EIM%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23050510'/%3E%3Crect x='4' y='4' width='56' height='56' rx='14' fill='%23FF7A00' fill-opacity='0.22' stroke='%23FF9E45' stroke-width='3'/%3E%3Ctext x='32' y='41' text-anchor='middle' fill='%23F0F0FF' font-family='sans-serif' font-size='26' font-weight='800'%3EIM%3C/text%3E%3C/svg%3E" />
   <title>Iksan Maulana | Portofolio Web Developer</title>
   <meta
     name="description"
-    content="Portofolio Iksan Maulana — Web Developer, siswa SKB 25 Jakarta yang membangun website dengan bantuan AI."
+    content="Portofolio Iksan Maulana, Web Developer, siswa SKB 25 Jakarta yang membangun website dengan bantuan AI."
   />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -22,11 +22,10 @@
       --col-bg2: #07071a;
       --col-surface: rgba(12, 18, 36, 0.78);
       --col-surface-solid: #0b1122;
-      --col-blue: #2C67ED;
-      --col-blue-light: #3C84F6;
-      --col-cyan: #38BDF8;
-      --col-teal: #10B981;
-      --col-pink: #EC4899;
+      /* Satu aksen: oranye brand Iksan (BayangkanAja). Biru/ungu generik dihapus (R-01, R-29). */
+      --col-accent: #FF7A00;
+      --col-accent-light: #FF9E45;
+      --col-accent-pale: #FFB37A;
       --col-white: #F0F0FF;
       --col-muted: #C0C0DC;
       --col-dim: #8A8FA8;
@@ -69,7 +68,7 @@
     }
 
     ::selection {
-      background: rgba(44, 103, 237, 0.45);
+      background: rgba(255, 122, 0, 0.45);
       color: #fff;
     }
 
@@ -80,57 +79,22 @@
       background: #04040e;
     }
     ::-webkit-scrollbar-thumb {
-      background: rgba(44, 103, 237, 0.45);
+      background: rgba(255, 122, 0, 0.45);
       border-radius: 999px;
     }
     ::-webkit-scrollbar-thumb:hover {
-      background: rgba(60, 132, 246, 0.75);
+      background: rgba(255, 158, 69, 0.75);
     }
 
-    /* Ambient Starfield, Glows, Meteors */
+    /* Langit malam: satu starfield canvas saja. Orb dan meteor dihapus,
+       tumpukan efek ambient tanpa tujuan adalah pola slop (R-01, R-13, R-19). */
     .ambient-backdrop {
       position: fixed;
       inset: 0;
       z-index: 0;
       pointer-events: none;
       overflow: hidden;
-      background:
-        radial-gradient(60% 45% at 15% 18%, rgba(44, 103, 237, 0.16), transparent 65%),
-        radial-gradient(45% 40% at 88% 36%, rgba(60, 132, 246, 0.11), transparent 62%),
-        radial-gradient(45% 40% at 62% 85%, rgba(16, 185, 129, 0.06), transparent 60%),
-        var(--col-bg);
-    }
-
-    .ambient-orb {
-      position: absolute;
-      border-radius: 50%;
-      filter: blur(85px);
-      opacity: 0.52;
-      pointer-events: none;
-    }
-
-    .ambient-orb--one {
-      width: clamp(260px, 34vw, 520px);
-      height: clamp(260px, 34vw, 520px);
-      top: 4%;
-      left: -10%;
-      background: radial-gradient(circle, rgba(44, 103, 237, 0.42), transparent 72%);
-    }
-
-    .ambient-orb--two {
-      width: clamp(240px, 30vw, 460px);
-      height: clamp(240px, 30vw, 460px);
-      top: 32%;
-      right: -12%;
-      background: radial-gradient(circle, rgba(56, 189, 248, 0.25), transparent 72%);
-    }
-
-    .ambient-orb--three {
-      width: clamp(220px, 28vw, 420px);
-      height: clamp(220px, 28vw, 420px);
-      bottom: -14%;
-      left: 28%;
-      background: radial-gradient(circle, rgba(236, 72, 153, 0.14), transparent 72%);
+      background: var(--col-bg);
     }
 
     #starfield {
@@ -140,60 +104,6 @@
       height: 100%;
       z-index: 1;
       pointer-events: none;
-    }
-
-    .meteor-layer {
-      position: fixed;
-      inset: 0;
-      z-index: 2;
-      pointer-events: none;
-      overflow: hidden;
-    }
-
-    .meteor {
-      position: absolute;
-      width: 150px;
-      height: 2px;
-      border-radius: 999px;
-      background: linear-gradient(90deg, transparent 0%, rgba(115, 176, 255, 0.25) 38%, rgba(224, 242, 254, 0.95) 100%);
-      box-shadow: 0 0 10px rgba(60, 132, 246, 0.55);
-      opacity: 0;
-      transform: rotate(35deg);
-      animation: meteor-fall var(--dur, 6s) linear var(--delay, 0s) infinite;
-    }
-
-    .meteor::after {
-      content: '';
-      position: absolute;
-      right: 0;
-      top: 50%;
-      width: 4px;
-      height: 4px;
-      border-radius: 50%;
-      background: #fff;
-      transform: translateY(-50%);
-      box-shadow: 0 0 8px 2px rgba(56, 189, 248, 0.85);
-    }
-
-    @keyframes meteor-fall {
-      0% {
-        opacity: 0;
-        transform: translate3d(-120px, -90px, 0) rotate(35deg);
-      }
-      8% {
-        opacity: 0.9;
-      }
-      38% {
-        opacity: 0.75;
-      }
-      50% {
-        opacity: 0;
-        transform: translate3d(520px, 360px, 0) rotate(35deg);
-      }
-      100% {
-        opacity: 0;
-        transform: translate3d(520px, 360px, 0) rotate(35deg);
-      }
     }
 
     /* Main Page Layer */
@@ -276,23 +186,12 @@
       border-radius: 9px;
       display: grid;
       place-items: center;
-      background: rgba(44, 103, 237, 0.2);
-      border: 1px solid rgba(60, 132, 246, 0.45);
-      color: #93c5fd;
+      background: rgba(255, 122, 0, 0.16);
+      border: 1px solid rgba(255, 158, 69, 0.45);
+      color: var(--col-accent-pale);
       font-family: var(--font-mono);
       font-size: 0.72rem;
       font-weight: 700;
-    }
-
-    .navbar-brand-dot {
-      position: absolute;
-      top: -3px;
-      right: -3px;
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #00f0ff;
-      box-shadow: 0 0 10px #00f0ff;
     }
 
     .navbar-links {
@@ -319,8 +218,8 @@
     }
 
     .navbar-link.is-active {
-      color: #fff;
-      background: linear-gradient(135deg, rgba(44, 103, 237, 0.36), rgba(56, 189, 248, 0.2));
+      color: var(--col-accent-light);
+      background: rgba(255, 122, 0, 0.12);
       border: 1px solid rgba(255, 255, 255, 0.16);
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15);
     }
@@ -375,7 +274,7 @@
 
     .navbar-mobile-drawer a.is-active,
     .navbar-mobile-drawer a:hover {
-      background: rgba(44, 103, 237, 0.22);
+      background: rgba(255, 122, 0, 0.14);
       color: #fff;
     }
 
@@ -404,29 +303,11 @@
       margin: 0 auto 52px;
     }
 
-    .section-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: rgba(44, 103, 237, 0.14);
-      border: 1px solid rgba(44, 103, 237, 0.36);
-      color: #7cb4ff;
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      font-weight: 600;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      margin-bottom: 14px;
-    }
-
-    .section-badge-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--col-teal);
-      box-shadow: 0 0 8px var(--col-teal);
+    /* Variasi ritme: header About rata kiri, sisanya rata tengah (R-05). */
+    .section-header--left {
+      text-align: left;
+      margin-left: 0;
+      margin-right: 0;
     }
 
     .section-title {
@@ -445,14 +326,6 @@
       font-size: clamp(0.95rem, 1.6vw, 1.05rem);
       font-weight: 400;
       line-height: 1.65;
-    }
-
-    .grad-text {
-      background: linear-gradient(135deg, var(--col-blue) 0%, var(--col-cyan) 55%, #818cf8 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      -webkit-text-fill-color: transparent;
-      color: var(--col-blue-light);
     }
 
     /* Hero Section */
@@ -478,64 +351,6 @@
       z-index: 4;
     }
 
-    .hero-status-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      padding: 7px 15px;
-      border-radius: 999px;
-      background: rgba(16, 185, 129, 0.1);
-      border: 1px solid rgba(16, 185, 129, 0.34);
-      backdrop-filter: blur(8px);
-      margin-bottom: 20px;
-    }
-
-    .hero-status-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--col-teal);
-      box-shadow: 0 0 10px var(--col-teal);
-      animation: pulse-dot 2s ease-in-out infinite;
-    }
-
-    @keyframes pulse-dot {
-      0%, 100% { transform: scale(1); opacity: 1; }
-      50% { transform: scale(1.28); opacity: 0.72; }
-    }
-
-    .hero-status-text {
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      font-weight: 600;
-      color: #6ee7b7;
-      letter-spacing: 0.03em;
-    }
-
-    .hero-intro-lines {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-      margin-bottom: 6px;
-    }
-
-    .hero-intro-top {
-      font-family: var(--font-display);
-      font-size: clamp(1.35rem, 2.5vw, 1.9rem);
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      line-height: 1.15;
-    }
-
-    .hero-intro-sub {
-      font-family: var(--font-display);
-      font-size: clamp(1.35rem, 2.5vw, 1.9rem);
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      line-height: 1.15;
-      color: var(--col-white);
-    }
-
     .hero-name-title {
       margin: 4px 0 10px;
       font-family: var(--font-display);
@@ -544,7 +359,6 @@
       letter-spacing: -0.035em;
       line-height: 1.02;
       color: #ffffff;
-      text-shadow: 0 10px 36px rgba(44, 103, 237, 0.25);
     }
 
     .hero-typewriter-row {
@@ -555,11 +369,11 @@
       font-family: var(--font-mono);
       font-size: clamp(1rem, 2vw, 1.25rem);
       font-weight: 600;
-      color: #93c5fd;
+      color: var(--col-accent-light);
     }
 
     .hero-typewriter-prefix {
-      color: var(--col-teal);
+      color: var(--col-accent);
       margin-right: 8px;
     }
 
@@ -568,7 +382,7 @@
       width: 2.5px;
       height: 1.15em;
       margin-left: 4px;
-      background: var(--col-blue-light);
+      background: var(--col-accent);
       border-radius: 2px;
       animation: cursor-blink 0.9s step-end infinite;
     }
@@ -612,15 +426,16 @@
     }
 
     .btn-primary {
-      background: linear-gradient(135deg, var(--col-blue) 0%, #1d4ed8 100%);
-      color: #fff;
-      box-shadow: 0 8px 26px rgba(44, 103, 237, 0.42);
+      /* Satu aksen oranye, solid tanpa gradient; teks gelap demi kontras (R-25). */
+      background: var(--col-accent);
+      color: #1a0e00;
+      box-shadow: 0 8px 24px rgba(255, 122, 0, 0.28);
     }
 
     .btn-primary:hover {
       transform: translateY(-2px);
-      background: linear-gradient(135deg, var(--col-blue-light) 0%, var(--col-blue) 100%);
-      box-shadow: 0 12px 32px rgba(60, 132, 246, 0.55);
+      background: var(--col-accent-light);
+      box-shadow: 0 12px 30px rgba(255, 122, 0, 0.38);
     }
 
     .btn-secondary {
@@ -632,8 +447,8 @@
 
     .btn-secondary:hover {
       transform: translateY(-2px);
-      background: rgba(44, 103, 237, 0.14);
-      border-color: rgba(60, 132, 246, 0.52);
+      background: rgba(255, 122, 0, 0.1);
+      border-color: rgba(255, 158, 69, 0.5);
       color: #fff;
     }
 
@@ -641,16 +456,6 @@
       display: flex;
       align-items: center;
       gap: 12px;
-    }
-
-    .hero-find-label {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      color: #7cb4ff;
-      text-transform: uppercase;
-      margin-right: 4px;
     }
 
     .social-icon-btn {
@@ -670,8 +475,8 @@
     .social-icon-btn:hover {
       transform: translateY(-2px);
       color: #fff;
-      background: rgba(44, 103, 237, 0.2);
-      border-color: rgba(60, 132, 246, 0.5);
+      background: rgba(255, 122, 0, 0.14);
+      border-color: rgba(255, 158, 69, 0.5);
     }
 
     /* Interactive Physics Lanyard Card */
@@ -727,7 +532,7 @@
       border: 1px solid rgba(255, 255, 255, 0.16);
       box-shadow:
         0 26px 60px rgba(0, 0, 0, 0.68),
-        0 0 38px rgba(44, 103, 237, 0.18),
+        0 0 38px rgba(255, 122, 0, 0.14),
         inset 0 1px 0 rgba(255, 255, 255, 0.22);
       cursor: grab;
       touch-action: none;
@@ -740,7 +545,7 @@
       cursor: grabbing;
       box-shadow:
         0 34px 72px rgba(0, 0, 0, 0.78),
-        0 0 46px rgba(60, 132, 246, 0.3),
+        0 0 46px rgba(255, 122, 0, 0.22),
         inset 0 1px 0 rgba(255, 255, 255, 0.28);
     }
 
@@ -915,29 +720,18 @@
       inset: 0;
       border-radius: inherit;
       pointer-events: none;
-      background: linear-gradient(125deg, rgba(255, 255, 255, 0.16) 0%, transparent 38%, rgba(56, 189, 248, 0.08) 100%);
+      background: linear-gradient(125deg, rgba(255, 255, 255, 0.1) 0%, transparent 45%);
       opacity: 0.7;
     }
 
+    /* Hint statis, tanpa pill dan tanpa animasi naik-turun tanpa henti (R-19). */
     .lanyard-hint {
-      margin-top: 8px;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 5px 12px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--col-border);
+      margin-top: 10px;
+      text-align: center;
       color: var(--col-dim);
       font-family: var(--font-mono);
       font-size: 0.72rem;
       letter-spacing: 0.04em;
-      animation: hint-bob 2.6s ease-in-out infinite;
-    }
-
-    @keyframes hint-bob {
-      0%, 100% { transform: translateY(0); opacity: 0.75; }
-      50% { transform: translateY(3px); opacity: 1; }
     }
 
     @media (max-width: 1023px) {
@@ -1002,49 +796,6 @@
       padding: 18px 0;
     }
 
-    .about-portrait-glow {
-      position: absolute;
-      width: 280px;
-      height: 280px;
-      border-radius: 50%;
-      background:
-        radial-gradient(circle at 35% 35%, rgba(44, 103, 237, 0.48), transparent 62%),
-        radial-gradient(circle at 70% 70%, rgba(236, 72, 153, 0.28), transparent 60%);
-      filter: blur(36px);
-      z-index: 0;
-      pointer-events: none;
-    }
-
-    .about-orbit {
-      position: absolute;
-      border-radius: 50%;
-      border: 1px solid rgba(108, 151, 215, 0.16);
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    .about-orbit--outer {
-      width: 340px;
-      height: 340px;
-    }
-
-    .about-orbit--inner {
-      width: 292px;
-      height: 292px;
-      border-color: rgba(236, 72, 153, 0.16);
-    }
-
-    .about-orbit-dot {
-      position: absolute;
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--col-teal);
-      box-shadow: 0 0 12px 2px rgba(16, 185, 129, 0.7);
-      top: 18%;
-      right: 12%;
-    }
-
     .about-morph-frame {
       position: relative;
       z-index: 2;
@@ -1054,7 +805,7 @@
       overflow: hidden;
       border: 1px solid rgba(255, 255, 255, 0.16);
       background: var(--col-bg2);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6), 0 0 32px rgba(44, 103, 237, 0.2);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
       cursor: pointer;
     }
 
@@ -1109,18 +860,17 @@
       cursor: pointer;
     }
 
+    /* Dot menandai state nyata (foto asli vs kartun): tanpa glow (R-13). */
     .about-morph-caption-dot {
       width: 7px;
       height: 7px;
       border-radius: 50%;
-      background: var(--col-blue-light);
-      box-shadow: 0 0 8px var(--col-blue-light);
+      background: var(--col-muted);
       transition: background 0.3s ease;
     }
 
     .about-morph-caption.is-cartoon .about-morph-caption-dot {
-      background: #fb923c;
-      box-shadow: 0 0 8px #fb923c;
+      background: var(--col-accent);
     }
 
     .about-bio-card {
@@ -1129,15 +879,6 @@
       border-radius: 24px;
       padding: clamp(22px, 3vw, 34px);
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
-    }
-
-    .about-bio-kicker {
-      display: inline-block;
-      font-family: var(--font-mono);
-      font-size: 0.76rem;
-      font-weight: 600;
-      color: var(--col-cyan);
-      margin-bottom: 10px;
     }
 
     .about-bio-heading {
@@ -1161,30 +902,6 @@
       margin-bottom: 22px;
     }
 
-    .about-bio-highlights {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .about-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 7px 12px;
-      border-radius: 10px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--col-border);
-      font-size: 0.84rem;
-      color: var(--col-white);
-      font-weight: 500;
-    }
-
-    .about-chip svg {
-      color: var(--col-cyan);
-      flex-shrink: 0;
-    }
-
     /* Education & Experience */
     .edu-exp-grid {
       display: grid;
@@ -1205,7 +922,7 @@
     }
 
     .edu-exp-col h3 svg {
-      color: var(--col-blue-light);
+      color: var(--col-accent);
     }
 
     .timeline-card {
@@ -1225,7 +942,7 @@
     }
 
     .timeline-card:hover {
-      border-color: rgba(60, 132, 246, 0.36);
+      border-color: rgba(255, 158, 69, 0.4);
       transform: translateY(-2px);
     }
 
@@ -1236,9 +953,9 @@
       flex-shrink: 0;
       display: grid;
       place-items: center;
-      background: rgba(44, 103, 237, 0.16);
-      border: 1px solid rgba(60, 132, 246, 0.32);
-      color: #93c5fd;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--col-border);
+      color: var(--col-accent-light);
     }
 
     .timeline-body h4 {
@@ -1261,67 +978,48 @@
       font-family: var(--font-mono);
       font-size: 0.8rem;
       font-weight: 600;
-      color: #7cb4ff;
+      color: var(--col-accent-pale);
     }
 
-    /* 4 Statistics Cards */
-    .stats-grid {
+    /* Statistik: satu strip datar, bukan 4 kartu identik (R-14).
+       Angka 210+ yang oranye karena itu bukti pemakaian nyata. */
+    .stats-strip {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 18px;
-    }
-
-    .stat-card {
-      position: relative;
-      padding: 22px 22px 20px;
-      border-radius: 20px;
-      background: radial-gradient(circle at 100% 100%, rgba(44, 103, 237, 0.14), transparent 58%),
-        linear-gradient(135deg, rgba(18, 27, 44, 0.9), rgba(10, 16, 30, 0.9));
       border: 1px solid var(--col-border);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
-      transition: transform 0.25s ease, border-color 0.25s ease;
+      border-radius: 18px;
+      background: var(--col-surface-solid);
+      overflow: hidden;
     }
 
-    .stat-card:hover {
-      transform: translateY(-3px);
-      border-color: rgba(60, 132, 246, 0.42);
+    .stat-cell {
+      padding: 22px 20px 20px;
     }
 
-    .stat-top {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 18px;
-    }
-
-    .stat-icon {
-      width: 46px;
-      height: 46px;
-      border-radius: 13px;
-      display: grid;
-      place-items: center;
-      background: rgba(44, 103, 237, 0.16);
-      border: 1px solid rgba(60, 132, 246, 0.28);
-      color: #93c5fd;
+    .stat-cell + .stat-cell {
+      border-left: 1px solid var(--col-border);
     }
 
     .stat-number {
+      display: block;
       font-family: var(--font-display);
-      font-size: clamp(2rem, 3.2vw, 2.7rem);
+      font-size: clamp(1.9rem, 3vw, 2.5rem);
       font-weight: 800;
-      letter-spacing: -0.05em;
+      letter-spacing: -0.04em;
       line-height: 1;
       color: var(--col-white);
     }
 
+    .stat-number--accent {
+      color: var(--col-accent);
+    }
+
     .stat-label {
-      margin: 0 0 4px;
+      display: block;
+      margin: 10px 0 4px;
       font-family: var(--font-display);
       font-size: 0.86rem;
-      font-weight: 800;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
+      font-weight: 700;
       color: #e2e8f0;
     }
 
@@ -1337,8 +1035,15 @@
         grid-template-columns: 1fr;
         gap: 28px;
       }
-      .stats-grid {
+      .stats-strip {
         grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .stat-cell:nth-child(3) {
+        border-left: none;
+      }
+      .stat-cell:nth-child(3),
+      .stat-cell:nth-child(4) {
+        border-top: 1px solid var(--col-border);
       }
     }
 
@@ -1349,20 +1054,12 @@
     }
 
     @media (max-width: 480px) {
-      .stats-grid {
+      .stats-strip {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 12px;
+        gap: 0;
       }
-      .stat-card {
+      .stat-cell {
         padding: 16px;
-      }
-      .about-orbit--outer {
-        width: 280px;
-        height: 280px;
-      }
-      .about-orbit--inner {
-        width: 240px;
-        height: 240px;
       }
     }
 
@@ -1405,9 +1102,9 @@
     }
 
     .portfolio-tab[aria-selected="true"] {
-      background: linear-gradient(135deg, var(--col-blue), #1d4ed8);
-      color: #fff;
-      box-shadow: 0 6px 20px rgba(44, 103, 237, 0.4);
+      background: var(--col-accent);
+      color: #1a0e00;
+      box-shadow: 0 6px 20px rgba(255, 122, 0, 0.3);
     }
 
     .portfolio-panel[hidden] {
@@ -1433,8 +1130,17 @@
 
     .project-card:hover {
       transform: translateY(-4px);
-      border-color: rgba(60, 132, 246, 0.45);
-      box-shadow: 0 24px 56px rgba(0, 0, 0, 0.55), 0 0 28px rgba(44, 103, 237, 0.16);
+      border-color: rgba(255, 158, 69, 0.45);
+      box-shadow: 0 24px 56px rgba(0, 0, 0, 0.55);
+    }
+
+    /* KelasX jadi unggulan: paling lebar karena paling sering dipakai (R-14). */
+    .project-card--featured {
+      grid-column: 1 / -1;
+    }
+
+    .project-card--featured .project-preview {
+      border-top: 3px solid var(--col-accent);
     }
 
     .project-preview {
@@ -1448,24 +1154,13 @@
       border-bottom: 1px solid var(--col-border);
     }
 
-    .project-preview--kelasx {
-      background: radial-gradient(circle at 85% 20%, rgba(56, 189, 248, 0.32), transparent 55%),
-        linear-gradient(135deg, #0b1636 0%, #090e21 100%);
-    }
-
-    .project-preview--skb25 {
-      background: radial-gradient(circle at 85% 20%, rgba(16, 185, 129, 0.3), transparent 55%),
-        linear-gradient(135deg, #0b1f2c 0%, #091020 100%);
-    }
-
-    .project-preview--lifeos {
-      background: radial-gradient(circle at 85% 20%, rgba(129, 140, 248, 0.35), transparent 55%),
-        linear-gradient(135deg, #161238 0%, #090c1f 100%);
-    }
-
+    /* Preview disatukan: satu permukaan gelap netral, bukan 4 gradient warna (R-29).
+       Bedanya antar proyek ada di isi dan susunan, bukan warna. */
+    .project-preview--kelasx,
+    .project-preview--skb25,
+    .project-preview--lifeos,
     .project-preview--bayangkanaja {
-      background: radial-gradient(circle at 85% 20%, rgba(236, 72, 153, 0.32), transparent 55%),
-        linear-gradient(135deg, #270f28 0%, #0b0b1d 100%);
+      background: #0a0f22;
     }
 
     .project-preview-top {
@@ -1488,28 +1183,14 @@
       background: rgba(255, 255, 255, 0.32);
     }
 
+    /* Label LIVE datar, tanpa dot berdenyut dan tanpa pill (R-09, R-13).
+       Situsnya memang live, jadi tidak butuh penanda berkedip. */
     .live-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(16, 185, 129, 0.16);
-      border: 1px solid rgba(16, 185, 129, 0.45);
-      color: #6ee7b7;
+      color: var(--col-muted);
       font-family: var(--font-mono);
       font-size: 0.68rem;
       font-weight: 700;
       letter-spacing: 0.08em;
-    }
-
-    .live-badge-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--col-teal);
-      box-shadow: 0 0 8px var(--col-teal);
-      animation: pulse-dot 1.8s infinite;
     }
 
     .project-preview-mockup {
@@ -1545,7 +1226,7 @@
       display: block;
       font-family: var(--font-mono);
       font-size: 0.74rem;
-      color: #93c5fd;
+      color: var(--col-white);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -1612,18 +1293,18 @@
       gap: 8px;
       padding: 10px 18px;
       border-radius: 12px;
-      background: rgba(44, 103, 237, 0.18);
-      border: 1px solid rgba(60, 132, 246, 0.45);
-      color: #dbeafe;
+      background: transparent;
+      border: 1px solid var(--col-border-strong);
+      color: var(--col-white);
       text-decoration: none;
       font-size: 0.88rem;
       font-weight: 600;
-      transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+      transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
     }
 
     .project-demo-btn:hover {
-      background: var(--col-blue);
-      color: #fff;
+      border-color: var(--col-accent);
+      color: var(--col-accent-light);
       transform: translateY(-1px);
     }
 
@@ -1634,6 +1315,8 @@
       gap: 16px;
     }
 
+    /* Tech stack dibuat daftar datar, bukan 12 kartu identik (R-14).
+       Logo tiap teknologi tetap karena itu memang identitasnya. */
     .tech-card {
       position: relative;
       display: flex;
@@ -1641,18 +1324,17 @@
       align-items: center;
       justify-content: center;
       gap: 12px;
-      padding: 24px 16px;
-      border-radius: 18px;
-      background: linear-gradient(145deg, rgba(16, 23, 44, 0.85), rgba(8, 12, 28, 0.9));
-      border: 1px solid var(--col-border);
+      padding: 22px 12px;
+      border-radius: 0;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--col-border);
       text-align: center;
-      transition: transform 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease;
+      transition: transform 0.24s ease;
     }
 
     .tech-card:hover {
       transform: translateY(-3px);
-      border-color: rgba(60, 132, 246, 0.48);
-      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.42), 0 0 20px rgba(44, 103, 237, 0.14);
     }
 
     .tech-icon {
@@ -1672,15 +1354,11 @@
       color: var(--col-white);
     }
 
-    .tech-learning-badge {
-      padding: 3px 9px;
-      border-radius: 999px;
-      background: rgba(236, 72, 153, 0.16);
-      border: 1px solid rgba(236, 72, 153, 0.42);
-      color: #f9a8d4;
+    /* Catatan jujur di bawah nama, bukan pill badge (R-09). */
+    .tech-learning-note {
+      color: var(--col-dim);
       font-family: var(--font-mono);
       font-size: 0.68rem;
-      font-weight: 600;
     }
 
     @media (max-width: 900px) {
@@ -1749,9 +1427,9 @@
       flex-shrink: 0;
       display: grid;
       place-items: center;
-      background: rgba(44, 103, 237, 0.16);
-      border: 1px solid rgba(60, 132, 246, 0.35);
-      color: #93c5fd;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--col-border);
+      color: var(--col-accent-light);
     }
 
     .contact-card-label {
@@ -1773,7 +1451,7 @@
     }
 
     .contact-card-value:hover {
-      color: var(--col-cyan);
+      color: var(--col-accent-light);
     }
 
     .copy-btn {
@@ -1791,8 +1469,8 @@
     }
 
     .copy-btn:hover {
-      background: rgba(44, 103, 237, 0.22);
-      border-color: rgba(60, 132, 246, 0.45);
+      background: rgba(255, 122, 0, 0.12);
+      border-color: rgba(255, 158, 69, 0.45);
       color: #fff;
     }
 
@@ -1821,8 +1499,8 @@
 
     .contact-social-link:hover {
       transform: translateY(-2px);
-      background: rgba(44, 103, 237, 0.18);
-      border-color: rgba(60, 132, 246, 0.48);
+      background: rgba(255, 122, 0, 0.1);
+      border-color: rgba(255, 158, 69, 0.45);
       color: #fff;
     }
 
@@ -1870,8 +1548,8 @@
 
     .form-field input:focus,
     .form-field textarea:focus {
-      border-color: var(--col-blue-light);
-      box-shadow: 0 0 0 3px rgba(44, 103, 237, 0.2);
+      border-color: var(--col-accent);
+      box-shadow: 0 0 0 3px rgba(255, 122, 0, 0.18);
     }
 
     .form-field textarea {
@@ -1884,8 +1562,8 @@
       padding: 14px 20px;
       border: 0;
       border-radius: 14px;
-      background: linear-gradient(135deg, var(--col-blue), #1d4ed8);
-      color: #fff;
+      background: var(--col-accent);
+      color: #1a0e00;
       font-family: var(--font-display);
       font-size: 0.98rem;
       font-weight: 700;
@@ -1894,22 +1572,23 @@
       align-items: center;
       justify-content: center;
       gap: 9px;
-      box-shadow: 0 10px 28px rgba(44, 103, 237, 0.4);
-      transition: transform 0.22s ease, box-shadow 0.22s ease;
+      box-shadow: 0 10px 28px rgba(255, 122, 0, 0.28);
+      transition: transform 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
     }
 
     .form-submit-btn:hover {
       transform: translateY(-2px);
-      box-shadow: 0 14px 34px rgba(60, 132, 246, 0.55);
+      background: var(--col-accent-light);
+      box-shadow: 0 14px 34px rgba(255, 122, 0, 0.38);
     }
 
     .form-feedback {
       margin-top: 14px;
       padding: 12px 14px;
       border-radius: 12px;
-      background: rgba(16, 185, 129, 0.12);
-      border: 1px solid rgba(16, 185, 129, 0.36);
-      color: #a7f3d0;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--col-border-strong);
+      color: var(--col-white);
       font-size: 0.86rem;
       line-height: 1.5;
       display: none;
@@ -2002,25 +1681,12 @@
 
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      .meteor { animation: none; display: none; }
-      .hero-status-dot, .live-badge-dot, .lanyard-hint { animation: none; }
+      .hero-typewriter-cursor { animation: none; opacity: 1; }
     }
   </style>
 </head>
 <body>
-  <div class="ambient-backdrop" aria-hidden="true">
-    <div class="ambient-orb ambient-orb--one"></div>
-    <div class="ambient-orb ambient-orb--two"></div>
-    <div class="ambient-orb ambient-orb--three"></div>
-  </div>
   <canvas id="starfield" aria-hidden="true"></canvas>
-  <div class="meteor-layer" aria-hidden="true">
-    <span class="meteor" style="top: 6%; left: 14%; --dur: 5.5s; --delay: 0.4s;"></span>
-    <span class="meteor" style="top: 16%; left: 52%; --dur: 6.8s; --delay: 2.1s;"></span>
-    <span class="meteor" style="top: 2%; left: 74%; --dur: 5.9s; --delay: 3.7s;"></span>
-    <span class="meteor" style="top: 34%; left: 6%; --dur: 7.4s; --delay: 1.3s;"></span>
-    <span class="meteor" style="top: 26%; left: 36%; --dur: 6.2s; --delay: 4.9s;"></span>
-  </div>
 
   <!-- Floating Glass Pill Navbar -->
   <header class="navbar-root" id="navbarRoot">
@@ -2028,16 +1694,15 @@
       <a href="#home" class="navbar-brand">
         <span class="navbar-brand-mark">
           IM
-          <span class="navbar-brand-dot" aria-hidden="true"></span>
         </span>
         <span>IksanDev.</span>
       </a>
 
       <div class="navbar-links" id="desktopNavLinks">
-        <a href="#home" class="navbar-link is-active" data-nav="home">Home</a>
-        <a href="#about" class="navbar-link" data-nav="about">About</a>
-        <a href="#portfolio" class="navbar-link" data-nav="portfolio">Portfolio</a>
-        <a href="#contact" class="navbar-link" data-nav="contact">Contact</a>
+        <a href="#home" class="navbar-link is-active" data-nav="home">Beranda</a>
+        <a href="#about" class="navbar-link" data-nav="about">Tentang</a>
+        <a href="#portfolio" class="navbar-link" data-nav="portfolio">Proyek</a>
+        <a href="#contact" class="navbar-link" data-nav="contact">Kontak</a>
       </div>
 
       <button
@@ -2057,10 +1722,10 @@
     </nav>
 
     <div class="navbar-mobile-drawer" id="mobileNavDrawer" aria-hidden="true">
-      <a href="#home" class="is-active" data-nav="home">Home</a>
-      <a href="#about" data-nav="about">About</a>
-      <a href="#portfolio" data-nav="portfolio">Portfolio</a>
-      <a href="#contact" data-nav="contact">Contact</a>
+      <a href="#home" class="is-active" data-nav="home">Beranda</a>
+      <a href="#about" data-nav="about">Tentang</a>
+      <a href="#portfolio" data-nav="portfolio">Proyek</a>
+      <a href="#contact" data-nav="contact">Kontak</a>
     </div>
   </header>
 
@@ -2071,16 +1736,6 @@
         <div class="hero-grid">
           <!-- Left / Below on mobile: Text Content -->
           <div class="hero-text-col" id="heroTextCol">
-            <div class="hero-status-pill">
-              <span class="hero-status-dot" aria-hidden="true"></span>
-              <span class="hero-status-text">Terbuka untuk proyek &amp; magang</span>
-            </div>
-
-            <div class="hero-intro-lines">
-              <span class="hero-intro-top grad-text">Welcome to</span>
-              <span class="hero-intro-sub">My Portfolio</span>
-            </div>
-
             <h1 class="hero-name-title">IKSAN MAULANA</h1>
 
             <div class="hero-typewriter-row" aria-live="polite">
@@ -2090,28 +1745,19 @@
             </div>
 
             <p class="hero-lead">
-              Siswa kelas X di SKB 25 Jakarta yang suka bikin website bareng AI — aku yang arahin konsepnya, mutusin fitur, ngetes langsung sampai rapi, dan pastiin kualitasnya jalan. Mulai dari web kelas, website resmi sekolah, aplikasi personal, sampai channel YouTube.
+              Kelas X di SKB 25 Jakarta. Aku bikin website bareng AI, aku yang arahin dan ngetes sampai rapi. KelasX dipakai 23 teman sekelas tiap hari. Website resmi sekolahku dipakai 187 siswa.
             </p>
 
             <div class="hero-actions">
               <a href="#portfolio" class="btn-primary">
                 <span>Lihat Projek</span>
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M5 12h14"></path>
-                  <path d="m12 5 7 7-7 7"></path>
-                </svg>
               </a>
               <a href="#contact" class="btn-secondary">
                 <span>Hubungi Saya</span>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M22 2 11 13"></path>
-                  <path d="m22 2-7 20-4-9-9-4 20-7Z"></path>
-                </svg>
               </a>
             </div>
 
             <div class="hero-socials">
-              <span class="hero-find-label">FIND ME</span>
               <a
                 href="https://github.com/Iksantamfan"
                 target="_blank"
@@ -2219,26 +1865,16 @@
     <!-- About Section -->
     <section id="about" class="section-block">
       <div class="container">
-        <div class="section-header">
-          <span class="section-badge">
-            <span class="section-badge-dot" aria-hidden="true"></span>
-            Tentang Saya
-          </span>
-          <h2 class="section-title">Iksan <span class="grad-text">Maulana</span></h2>
+        <div class="section-header section-header--left">
+          <h2 class="section-title">Iksan Maulana</h2>
           <p class="section-subtitle">
-            Menggabungkan arah produk yang jelas dengan bantuan AI untuk membangun website yang rapi, cepat, dan langsung dipakai.
+            Kelas X di SKB 25 Jakarta. Website-nya dipakai orang beneran: teman sekelas, satu sekolah, sampai penonton YouTube.
           </p>
         </div>
 
         <div class="about-split">
           <!-- Auto-Morphing Portrait -->
           <div class="about-portrait-stage">
-            <div class="about-portrait-glow" aria-hidden="true"></div>
-            <div class="about-orbit about-orbit--outer" aria-hidden="true">
-              <span class="about-orbit-dot"></span>
-            </div>
-            <div class="about-orbit about-orbit--inner" aria-hidden="true"></div>
-
             <div
               class="about-morph-frame"
               id="aboutMorphFrame"
@@ -2258,38 +1894,13 @@
 
           <!-- Bio -->
           <div class="about-bio-card">
-            <span class="about-bio-kicker">// Tentang &amp; Cara Kerja</span>
-            <h3 class="about-bio-heading">Siswa Kelas X di SKB 25 Jakarta yang Membangun Web dengan Bantuan AI</h3>
+            <h3 class="about-bio-heading">Aku yang arahin, AI yang ngetik.</h3>
             <p class="about-bio-copy">
-              Aku siswa Paket C (Kelas X) di SKB 25, Jakarta. Aku membangun website dengan bantuan AI — tapi bukan asal generate lalu ditinggal. Aku sendiri yang mengarahkan maunya seperti apa, memutuskan fitur apa yang paling penting, mengetes langsung di HP dan laptop, sampai menentukan kualitas akhirnya.
+              Aku siswa Paket C (Kelas X) di SKB 25, Jakarta. Cara kerjaku: aku yang tentuin mau bikin apa, fitur apa yang penting, terus aku yang ngetes di HP sampai rapi. AI bantu ngetik kodenya, keputusan tetap di aku.
             </p>
             <p class="about-bio-copy">
-              Dari proses itu lahir beberapa proyek nyata yang sudah dipakai langsung: mulai dari website kelas interaktif, website resmi sekolah, aplikasi personal untuk ngatur aktivitas, sampai channel YouTube BayangkanAja.
+              Hasilnya sudah dipakai langsung. KelasX dipakai 23 teman sekelas tiap hari buat jadwal, tugas, dan info kelas. Website SKB 25 dipakai 187 siswa satu sekolah. LIFEOS kupakai sendiri buat ngatur aktivitas. BayangkanAja channel YouTube-ku.
             </p>
-            <div class="about-bio-highlights">
-              <span class="about-chip">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
-                  <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
-                </svg>
-                SKB 25, Jakarta
-              </span>
-              <span class="about-chip">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <polyline points="16 18 22 12 16 6"></polyline>
-                  <polyline points="8 6 2 12 8 18"></polyline>
-                </svg>
-                Web Developer
-              </span>
-              <span class="about-chip">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path>
-                  <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
-                  <line x1="12" y1="19" x2="12" y2="22"></line>
-                </svg>
-                Content Creator
-              </span>
-            </div>
           </div>
         </div>
 
@@ -2301,7 +1912,7 @@
                 <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
                 <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
               </svg>
-              Education
+              Pendidikan
             </h3>
             <article class="timeline-card">
               <div class="timeline-icon" aria-hidden="true">
@@ -2318,7 +1929,7 @@
               <div class="timeline-body">
                 <h4>SKB 25, Jakarta</h4>
                 <p class="timeline-sub">Paket C (Kelas X)</p>
-                <span class="timeline-date">2025 — Sekarang</span>
+                <span class="timeline-date">2025 sampai sekarang</span>
               </div>
             </article>
           </div>
@@ -2329,7 +1940,7 @@
                 <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
                 <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
               </svg>
-              Experience
+              Pengalaman
             </h3>
             <article class="timeline-card">
               <div class="timeline-icon" aria-hidden="true">
@@ -2340,8 +1951,8 @@
               </div>
               <div class="timeline-body">
                 <h4>Web Developer</h4>
-                <p class="timeline-sub">KelasX &amp; SKB 25 — Website kelas &amp; website resmi sekolah</p>
-                <span class="timeline-date">2025 — Sekarang</span>
+                <p class="timeline-sub">KelasX &amp; SKB 25, website kelas &amp; website resmi sekolah</p>
+                <span class="timeline-date">2025 sampai sekarang</span>
               </div>
             </article>
             <article class="timeline-card">
@@ -2353,73 +1964,37 @@
               </div>
               <div class="timeline-body">
                 <h4>Content Creator</h4>
-                <p class="timeline-sub">BayangkanAja — Channel YouTube, Shorts &amp; video panjang</p>
-                <span class="timeline-date">2025 — Sekarang</span>
+                <p class="timeline-sub">BayangkanAja, channel YouTube, Shorts &amp; video panjang</p>
+                <span class="timeline-date">2025 sampai sekarang</span>
               </div>
             </article>
           </div>
         </div>
 
-        <!-- 4 Statistics Cards -->
-        <div class="stats-grid" aria-label="Statistik pencapaian">
-          <div class="stat-card">
-            <div class="stat-top">
-              <div class="stat-icon" aria-hidden="true">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M12 2 2 7l10 5 10-5-10-5Z"></path>
-                  <path d="m2 17 10 5 10-5"></path>
-                  <path d="m2 12 10 5 10-5"></path>
-                </svg>
-              </div>
-              <strong class="stat-number">4+</strong>
-            </div>
-            <h4 class="stat-label">Proyek Selesai</h4>
-            <p class="stat-desc">Website &amp; channel aktif yang sudah dirilis</p>
+        <!-- Statistik: satu strip datar, angka jujur dari data nyata -->
+        <div class="stats-strip" aria-label="Statistik pencapaian">
+          <div class="stat-cell">
+            <strong class="stat-number">4</strong>
+            <h4 class="stat-label">Proyek selesai</h4>
+            <p class="stat-desc">KelasX, SKB 25, LIFEOS, BayangkanAja</p>
           </div>
 
-          <div class="stat-card">
-            <div class="stat-top">
-              <div class="stat-icon" aria-hidden="true">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <circle cx="12" cy="12" r="10"></circle>
-                  <line x1="2" y1="12" x2="22" y2="12"></line>
-                  <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
-                </svg>
-              </div>
-              <strong class="stat-number">3</strong>
-            </div>
-            <h4 class="stat-label">Website Live</h4>
-            <p class="stat-desc">Bisa diakses langsung di web publik</p>
+          <div class="stat-cell">
+            <strong class="stat-number">3</strong>
+            <h4 class="stat-label">Website live</h4>
+            <p class="stat-desc">kelasx.my.id, skb25.my.id, LIFEOS</p>
           </div>
 
-          <div class="stat-card">
-            <div class="stat-top">
-              <div class="stat-icon" aria-hidden="true">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
-                  <circle cx="9" cy="7" r="4"></circle>
-                  <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
-                  <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-                </svg>
-              </div>
-              <strong class="stat-number">210+</strong>
-            </div>
+          <div class="stat-cell">
+            <strong class="stat-number stat-number--accent">210+</strong>
             <h4 class="stat-label">Pengguna</h4>
-            <p class="stat-desc">Siswa, guru, dan pengguna yang terbantu</p>
+            <p class="stat-desc">187 siswa SKB 25 + 23 siswa KelasX</p>
           </div>
 
-          <div class="stat-card">
-            <div class="stat-top">
-              <div class="stat-icon" aria-hidden="true">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <polyline points="16 18 22 12 16 6"></polyline>
-                  <polyline points="8 6 2 12 8 18"></polyline>
-                </svg>
-              </div>
-              <strong class="stat-number">10+</strong>
-            </div>
-            <h4 class="stat-label">Teknologi Dikuasai</h4>
-            <p class="stat-desc">Stack web modern &amp; tools pengembangan</p>
+          <div class="stat-cell">
+            <strong class="stat-number">10+</strong>
+            <h4 class="stat-label">Teknologi dipakai</h4>
+            <p class="stat-desc">React, TypeScript, Supabase, dan lainnya</p>
           </div>
         </div>
       </div>
@@ -2429,13 +2004,9 @@
     <section id="portfolio" class="section-block">
       <div class="container">
         <div class="section-header">
-          <span class="section-badge">
-            <span class="section-badge-dot" aria-hidden="true"></span>
-            Portfolio
-          </span>
-          <h2 class="section-title">Karya &amp; <span class="grad-text">Teknologi</span></h2>
+          <h2 class="section-title">Karya &amp; Teknologi</h2>
           <p class="section-subtitle">
-            Proyek yang sudah live dan teknologi yang aku pakai sehari-hari saat membangun website.
+            Empat proyek, semuanya live dan dipakai. KelasX paling ramai, dipakai 23 teman sekelas tiap hari.
           </p>
         </div>
 
@@ -2455,7 +2026,7 @@
                 <rect x="3" y="14" width="7" height="7" rx="1"></rect>
                 <rect x="14" y="14" width="7" height="7" rx="1"></rect>
               </svg>
-              <span>Projects</span>
+              <span>Proyek</span>
             </button>
             <button
               type="button"
@@ -2469,7 +2040,7 @@
                 <polyline points="16 18 22 12 16 6"></polyline>
                 <polyline points="8 6 2 12 8 18"></polyline>
               </svg>
-              <span>Tech Stack</span>
+              <span>Teknologi</span>
             </button>
           </div>
         </div>
@@ -2478,20 +2049,19 @@
         <div id="panelProjects" class="portfolio-panel" role="tabpanel" aria-labelledby="tabProjects">
           <div class="projects-grid">
             <!-- 1. KelasX -->
-            <article class="project-card">
+            <article class="project-card project-card--featured">
               <div class="project-preview project-preview--kelasx">
                 <div class="project-preview-top">
                   <span class="project-window-dots" aria-hidden="true">
                     <span></span><span></span><span></span>
                   </span>
                   <span class="live-badge">
-                    <span class="live-badge-dot" aria-hidden="true"></span>
                     LIVE
                   </span>
                 </div>
                 <div class="project-preview-mockup">
                   <div class="project-preview-icon" aria-hidden="true">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FF9E45" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                       <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
                       <line x1="16" y1="2" x2="16" y2="6"></line>
                       <line x1="8" y1="2" x2="8" y2="6"></line>
@@ -2500,14 +2070,14 @@
                   </div>
                   <div class="project-preview-meta">
                     <span class="project-preview-domain">kelasx.my.id</span>
-                    <span class="project-preview-tagline">Website Kelas Interaktif</span>
+                    <span class="project-preview-tagline">Website Kelas X</span>
                   </div>
                 </div>
               </div>
               <div class="project-body">
                 <h3 class="project-title">KelasX</h3>
                 <p class="project-desc">
-                  Website kelas interaktif lengkap dengan jadwal pelajaran, papan pengumuman, catatan uang kas, dan fitur AI chat untuk teman sekelas.
+                  Website kelas buat 23 teman sekelas. Jadwal, pengumuman, kas, sampai AI chat buat nanya tugas, semuanya di satu tempat dan dipakai tiap hari.
                 </p>
                 <div class="project-tags">
                   <span class="project-tag">Jadwal</span>
@@ -2517,11 +2087,7 @@
                 </div>
                 <div class="project-footer">
                   <a href="https://kelasx.my.id" target="_blank" rel="noopener noreferrer" class="project-demo-btn">
-                    <span>Live Demo</span>
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <path d="M7 17 17 7"></path>
-                      <path d="M7 7h10v10"></path>
-                    </svg>
+                    <span>Buka Website</span>
                   </a>
                 </div>
               </div>
@@ -2535,13 +2101,12 @@
                     <span></span><span></span><span></span>
                   </span>
                   <span class="live-badge">
-                    <span class="live-badge-dot" aria-hidden="true"></span>
                     LIVE
                   </span>
                 </div>
                 <div class="project-preview-mockup">
                   <div class="project-preview-icon" aria-hidden="true">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#F0F0FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                       <path d="M3 21h18"></path>
                       <path d="M5 21V7l8-4v18"></path>
                       <path d="M19 21V11l-6-4"></path>
@@ -2556,7 +2121,7 @@
               <div class="project-body">
                 <h3 class="project-title">SKB 25</h3>
                 <p class="project-desc">
-                  Website resmi sekolah SKB 25 Jakarta yang memuat informasi pengumuman sekolah, jadwal belajar, struktur organisasi, dan daftar prestasi.
+                  Website resmi sekolah, diminta langsung sama wali kelas. Pengumuman, jadwal 210 pertemuan, struktur organisasi, dan prestasi, buat 187 siswa Paket A, B, dan C.
                 </p>
                 <div class="project-tags">
                   <span class="project-tag">Pengumuman</span>
@@ -2566,11 +2131,7 @@
                 </div>
                 <div class="project-footer">
                   <a href="https://skb25.my.id" target="_blank" rel="noopener noreferrer" class="project-demo-btn">
-                    <span>Live Demo</span>
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <path d="M7 17 17 7"></path>
-                      <path d="M7 7h10v10"></path>
-                    </svg>
+                    <span>Buka Website</span>
                   </a>
                 </div>
               </div>
@@ -2584,13 +2145,12 @@
                     <span></span><span></span><span></span>
                   </span>
                   <span class="live-badge">
-                    <span class="live-badge-dot" aria-hidden="true"></span>
                     LIVE
                   </span>
                 </div>
                 <div class="project-preview-mockup">
                   <div class="project-preview-icon" aria-hidden="true">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#818cf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#F0F0FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                       <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
                       <line x1="8" y1="21" x2="16" y2="21"></line>
                       <line x1="12" y1="17" x2="12" y2="21"></line>
@@ -2605,7 +2165,7 @@
               <div class="project-body">
                 <h3 class="project-title">LIFEOS</h3>
                 <p class="project-desc">
-                  Aplikasi personal operating system untuk merapikan rutinitas harian, target belajar, catatan pribadi, dan progres kerja dalam satu tempat.
+                  Aplikasi buat ngatur hariku sendiri: rutinitas, target belajar, catatan, dan progres kerja. Satu tempat, biar nggak tercecer di banyak aplikasi.
                 </p>
                 <div class="project-tags">
                   <span class="project-tag">Produktivitas</span>
@@ -2614,11 +2174,7 @@
                 </div>
                 <div class="project-footer">
                   <a href="https://lifeos-two-theta.vercel.app" target="_blank" rel="noopener noreferrer" class="project-demo-btn">
-                    <span>Live Demo</span>
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <path d="M7 17 17 7"></path>
-                      <path d="M7 7h10v10"></path>
-                    </svg>
+                    <span>Buka Website</span>
                   </a>
                 </div>
               </div>
@@ -2632,13 +2188,12 @@
                     <span></span><span></span><span></span>
                   </span>
                   <span class="live-badge">
-                    <span class="live-badge-dot" aria-hidden="true"></span>
                     LIVE
                   </span>
                 </div>
                 <div class="project-preview-mockup">
                   <div class="project-preview-icon" aria-hidden="true">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="#ec4899">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="#F0F0FF">
                       <path d="M23.5 6.2a3.01 3.01 0 0 0-2.12-2.13C19.5 3.56 12 3.56 12 3.56s-7.5 0-9.38.51A3.01 3.01 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3.01 3.01 0 0 0 2.12 2.13c1.88.51 9.38.51 9.38.51s7.5 0 9.38-.51a3.01 3.01 0 0 0 2.12-2.13A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.27 3.6-6.27 3.6Z"/>
                     </svg>
                   </div>
@@ -2651,7 +2206,7 @@
               <div class="project-body">
                 <h3 class="project-title">BayangkanAja</h3>
                 <p class="project-desc">
-                  Channel YouTube tempat berbagi konten Shorts dan video panjang seputar ide-ide menarik, visual kreatif, dan eksperimen digital.
+                  Channel YouTube-ku. Shorts berseri soal pulau kosong, tiap bagian endingnya voting, penonton yang nentuin lanjutannya. Ada juga video panjang.
                 </p>
                 <div class="project-tags">
                   <span class="project-tag">YouTube</span>
@@ -2660,11 +2215,7 @@
                 </div>
                 <div class="project-footer">
                   <a href="https://youtube.com/@BayangkanAjaID" target="_blank" rel="noopener noreferrer" class="project-demo-btn">
-                    <span>Live Demo</span>
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <path d="M7 17 17 7"></path>
-                      <path d="M7 7h10v10"></path>
-                    </svg>
+                    <span>Lihat Channel</span>
                   </a>
                 </div>
               </div>
@@ -2794,7 +2345,7 @@
                 </svg>
               </div>
               <span class="tech-name">Python</span>
-              <span class="tech-learning-badge">Sedang dipelajari</span>
+              <span class="tech-learning-note">lagi dipelajari</span>
             </div>
           </div>
         </div>
@@ -2805,20 +2356,16 @@
     <section id="contact" class="section-block">
       <div class="container">
         <div class="section-header">
-          <span class="section-badge">
-            <span class="section-badge-dot" aria-hidden="true"></span>
-            Kontak
-          </span>
-          <h2 class="section-title">Hubungi <span class="grad-text">Saya</span></h2>
+          <h2 class="section-title">Hubungi Saya</h2>
           <p class="section-subtitle">
-            Terbuka untuk proyek pembuatan website, kolaborasi seru, atau kesempatan magang.
+            Mau bikin website buat kelas, sekolah, atau usaha kecil? Emailku di bawah, biasanya kubalas cepat.
           </p>
         </div>
 
         <div class="contact-grid">
           <div class="contact-info-col">
             <p class="contact-info-intro">
-              Punya ide website yang mau dibangun atau ingin ngobrol soal kolaborasi? Kirim email langsung atau isi form di sebelah — nanti langsung membuka aplikasi email kamu.
+              Isi form di sebelah, nanti langsung kebuka aplikasi email di HP atau laptopmu.
             </p>
 
             <div class="contact-card">
@@ -2905,10 +2452,6 @@
 
               <button type="submit" class="form-submit-btn">
                 <span>Kirim via Email</span>
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M22 2 11 13"></path>
-                  <path d="m22 2-7 20-4-9-9-4 20-7Z"></path>
-                </svg>
               </button>
 
               <div class="form-feedback" id="formFeedback" role="status" aria-live="polite"></div>
@@ -2928,16 +2471,15 @@
         </div>
 
         <nav class="footer-links" aria-label="Tautan footer">
-          <a href="#home">Home</a>
-          <a href="#about">About</a>
-          <a href="#portfolio">Portfolio</a>
-          <a href="#contact">Contact</a>
+          <a href="#home">Beranda</a>
+          <a href="#about">Tentang</a>
+          <a href="#portfolio">Proyek</a>
+          <a href="#contact">Kontak</a>
         </nav>
       </div>
 
       <div class="footer-copy">
-        <span>© 2025 Iksan Maulana — SKB 25, Jakarta.</span>
-        <span>Terbuka untuk proyek &amp; magang</span>
+        <span>© 2026 Iksan Maulana, SKB 25 Jakarta.</span>
       </div>
     </div>
   </footer>
@@ -2970,7 +2512,7 @@
           alpha: Math.random() * 0.65 + 0.2,
           phase: Math.random() * Math.PI * 2,
           speed: Math.random() * 0.015 + 0.006,
-          tint: Math.random() > 0.78 ? 'rgba(147, 197, 253,' : 'rgba(240, 240, 255,'
+          tint: Math.random() > 0.78 ? 'rgba(255, 178, 106,' : 'rgba(240, 240, 255,'
         }));
       }
 
@@ -3050,7 +2592,7 @@
 
       /* 3. Typewriter Effect */
       const typewriterEl = document.getElementById('typewriterText');
-      const roles = ['Web Developer', 'AI-Assisted Developer', 'Content Creator'];
+      const roles = ['Web Developer', 'Bikin web bareng AI', 'Content Creator'];
       let roleIdx = 0;
       let charIdx = roles[0].length;
       let deleting = true;
