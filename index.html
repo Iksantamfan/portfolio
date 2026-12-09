@@ -131,12 +131,18 @@
   .socials a:hover { color: var(--white); border-color: var(--blue); transform: translateY(-2px); }
   .socials svg { width: 20px; height: 20px; }
 
-  /* ---------- lanyard ID card ---------- */
-  .lanyard-stage { display: flex; justify-content: center; }
-  .lanyard { transform-origin: top center; animation: swing 4.5s ease-in-out infinite alternate; }
-  @keyframes swing { from { transform: rotate(-2.5deg); } to { transform: rotate(2.5deg); } }
+  /* ---------- lanyard ID card (bisa ditarik) ---------- */
+  .lanyard-stage { position: relative; height: 545px; }
+  .lanyard {
+    position: absolute; top: 0; left: 50%;
+    transform: translateX(-50%); transform-origin: 50% 0;
+    cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none;
+    will-change: transform;
+  }
+  .lanyard.dragging { cursor: grabbing; }
+  .lanyard img { -webkit-user-drag: none; pointer-events: none; }
   .strap {
-    width: 30px; height: 92px; margin: 0 auto;
+    width: 30px; height: 110px; margin: 0 auto;
     background: linear-gradient(180deg, #1a1a26, #0a0a14);
     border: 1px solid var(--border); border-bottom: none;
     display: flex; align-items: center; justify-content: center;
@@ -145,6 +151,11 @@
   .strap span {
     writing-mode: vertical-rl; font-family: var(--font-mono); font-size: 9px;
     letter-spacing: .28em; color: rgba(240, 240, 255, .55); text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .drag-hint {
+    position: absolute; bottom: 0; left: 0; right: 0; text-align: center;
+    font-family: var(--font-mono); font-size: 11px; letter-spacing: .1em; color: var(--muted);
   }
   .id-card {
     width: 300px; border-radius: 14px; overflow: hidden;
@@ -390,9 +401,9 @@
           </div>
         </div>
 
-        <div class="lanyard-stage">
-          <div class="lanyard">
-            <div class="strap"><span>Iksan Maulana</span></div>
+        <div class="lanyard-stage" id="lanyardStage">
+          <div class="lanyard" id="lanyard">
+            <div class="strap"><span>Iksan Maulana &bull; Iksan Maulana</span></div>
             <div class="id-card">
               <div class="id-top">
                 <span class="junior">JUNIOR</span>
@@ -408,6 +419,7 @@
               <div class="id-slogan">Dibangun dengan bantuan AI.</div>
             </div>
           </div>
+          <div class="drag-hint">&#10022; tarik kartunya</div>
         </div>
       </div>
     </div>
@@ -681,6 +693,78 @@
     var morph = document.getElementById('morph');
     if (!morph) return;
     setInterval(function () { morph.classList.toggle('show-alt'); }, 3800);
+  })();
+
+  // lanyard bisa ditarik: fisika bandul (ayun + lepas)
+  (function () {
+    var stage = document.getElementById('lanyardStage');
+    var card = document.getElementById('lanyard');
+    if (!stage || !card) return;
+    var angle = 0.07, angVel = 0, dragging = false;
+    var pivotX = 0, pivotY = 0, lastAngle = 0, lastT = 0, settledAt = 0;
+    var MAX = 1.1; // ~63 derajat
+
+    function apply() {
+      card.style.transform = 'translateX(-50%) rotate(' + angle + 'rad)';
+    }
+    function measurePivot() {
+      var r = stage.getBoundingClientRect();
+      pivotX = r.left + r.width / 2;
+      pivotY = r.top;
+    }
+    function onDown(e) {
+      dragging = true;
+      card.classList.add('dragging');
+      measurePivot();
+      lastAngle = angle;
+      lastT = performance.now();
+      card.setPointerCapture(e.pointerId);
+      e.preventDefault();
+    }
+    function onMove(e) {
+      if (!dragging) return;
+      var dx = e.clientX - pivotX;
+      var dy = Math.max(e.clientY - pivotY, 30);
+      var now = performance.now();
+      var dt = Math.max((now - lastT) / 1000, 0.001);
+      var target = Math.max(-MAX, Math.min(MAX, Math.atan2(dx, dy)));
+      angVel = angVel * 0.6 + ((target - lastAngle) / dt) * 0.4; // halusin
+      angle = target;
+      lastAngle = target;
+      lastT = now;
+      apply();
+    }
+    function onUp() {
+      if (!dragging) return;
+      dragging = false;
+      card.classList.remove('dragging');
+      angVel = Math.max(-4, Math.min(4, angVel));
+    }
+    card.addEventListener('pointerdown', onDown);
+    card.addEventListener('pointermove', onMove);
+    card.addEventListener('pointerup', onUp);
+    card.addEventListener('pointercancel', onUp);
+
+    var last = performance.now();
+    function loop(now) {
+      var dt = Math.min((now - last) / 1000, 0.033);
+      last = now;
+      if (!dragging) {
+        // bandul: g/L ~ 6.5, redaman ringan biar ayunannya terasa
+        var acc = -6.5 * Math.sin(angle) - 0.55 * angVel;
+        angVel += acc * dt;
+        angle += angVel * dt;
+        if (Math.abs(angle) < 0.004 && Math.abs(angVel) < 0.01) {
+          angle = 0; angVel = 0;
+          if (!settledAt) settledAt = now;
+          else if (now - settledAt > 3500) { angVel = 0.14; settledAt = 0; } // goyangan halus biar hidup
+        } else settledAt = 0;
+        apply();
+      }
+      requestAnimationFrame(loop);
+    }
+    apply();
+    requestAnimationFrame(loop);
   })();
 
   document.getElementById('year').textContent = new Date().getFullYear();
