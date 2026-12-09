@@ -3,37 +3,37 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#050510" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23050510'/%3E%3Crect x='4' y='4' width='56' height='56' rx='14' fill='%23FF7A00' fill-opacity='0.22' stroke='%23FF9E45' stroke-width='3'/%3E%3Ctext x='32' y='41' text-anchor='middle' fill='%23F0F0FF' font-family='sans-serif' font-size='26' font-weight='800'%3EIM%3C/text%3E%3C/svg%3E" />
+  <meta name="theme-color" content="#0f0f0f" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f0f0f'/%3E%3Crect x='4' y='4' width='56' height='56' rx='14' fill='%23FF7A00' fill-opacity='0.22' stroke='%23FF9E45' stroke-width='3'/%3E%3Ctext x='32' y='41' text-anchor='middle' fill='%23F5F5F5' font-family='sans-serif' font-size='26' font-weight='800'%3EIM%3C/text%3E%3C/svg%3E" />
   <title>Iksan Maulana | Portofolio Web Developer</title>
   <meta
     name="description"
-    content="Portofolio Iksan Maulana, Web Developer, siswa SKB 25 Jakarta yang membangun website dengan bantuan AI."
+    content="Portofolio Iksan Maulana, siswa Kelas X SKB 25 Jakarta: KelasX, website SKB 25, LIFEOS, dan BayangkanAja."
   />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap"
     rel="stylesheet"
   />
   <style>
     :root {
-      --col-bg: #050510;
-      --col-bg2: #07071a;
-      --col-surface: rgba(12, 18, 36, 0.78);
-      --col-surface-solid: #0b1122;
-      /* Satu aksen: oranye brand Iksan (BayangkanAja). Biru/ungu generik dihapus (R-01, R-29). */
+      --col-bg: #0f0f0f;
+      --col-bg2: #141414;
+      --col-surface: #181818;
+      --col-surface-solid: #181818;
+      /* Satu aksen: oranye brand Iksan (BayangkanAja). */
       --col-accent: #FF7A00;
       --col-accent-light: #FF9E45;
       --col-accent-pale: #FFB37A;
-      --col-white: #F0F0FF;
-      --col-muted: #C0C0DC;
-      --col-dim: #8A8FA8;
+      --col-white: #F5F5F5;
+      --col-muted: #A3A3A3;
+      --col-dim: #737373;
       --col-border: rgba(255, 255, 255, 0.08);
       --col-border-strong: rgba(255, 255, 255, 0.16);
-      --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
-      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+      --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-mono: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
     }
 
     *, *::before, *::after {
@@ -76,7 +76,7 @@
       width: 7px;
     }
     ::-webkit-scrollbar-track {
-      background: #04040e;
+      background: #0f0f0f;
     }
     ::-webkit-scrollbar-thumb {
       background: rgba(255, 122, 0, 0.45);
@@ -86,27 +86,7 @@
       background: rgba(255, 158, 69, 0.75);
     }
 
-    /* Langit malam: satu starfield canvas saja. Orb dan meteor dihapus,
-       tumpukan efek ambient tanpa tujuan adalah pola slop (R-01, R-13, R-19). */
-    .ambient-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      pointer-events: none;
-      overflow: hidden;
-      background: var(--col-bg);
-    }
 
-    #starfield {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 1;
-      pointer-events: none;
-    }
-
-    /* Main Page Layer */
     .page-shell {
       position: relative;
       z-index: 3;
@@ -125,7 +105,7 @@
       }
     }
 
-    /* Floating Pill Navbar */
+
     .navbar-root {
       position: fixed;
       top: 16px;
@@ -148,7 +128,7 @@
       gap: 14px;
       padding: 8px 12px 8px 18px;
       border-radius: 999px;
-      background: rgba(11, 16, 32, 0.68);
+      background: rgba(15, 15, 15, 0.68);
       backdrop-filter: blur(18px) saturate(150%);
       -webkit-backdrop-filter: blur(18px) saturate(150%);
       border: 1px solid rgba(255, 255, 255, 0.14);
@@ -161,7 +141,7 @@
     }
 
     .navbar-root.is-scrolled .navbar-pill {
-      background: rgba(7, 11, 24, 0.84);
+      background: rgba(15, 15, 15, 0.84);
       border-color: rgba(255, 255, 255, 0.18);
     }
 
@@ -179,21 +159,6 @@
       padding-right: 6px;
     }
 
-    .navbar-brand-mark {
-      position: relative;
-      width: 28px;
-      height: 28px;
-      border-radius: 9px;
-      display: grid;
-      place-items: center;
-      background: rgba(255, 122, 0, 0.16);
-      border: 1px solid rgba(255, 158, 69, 0.45);
-      color: var(--col-accent-pale);
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      font-weight: 700;
-    }
-
     .navbar-links {
       display: flex;
       align-items: center;
@@ -204,7 +169,7 @@
       position: relative;
       padding: 9px 18px;
       border-radius: 999px;
-      color: rgba(240, 240, 255, 0.74);
+      color: rgba(245, 245, 245, 0.74);
       text-decoration: none;
       font-size: 0.92rem;
       font-weight: 600;
@@ -249,9 +214,7 @@
       width: min(340px, 100%);
       padding: 10px;
       border-radius: 22px;
-      background: rgba(9, 13, 28, 0.92);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
+      background: rgba(15, 15, 15, 0.95);
       border: 1px solid rgba(255, 255, 255, 0.14);
       box-shadow: 0 20px 44px rgba(0, 0, 0, 0.55);
       flex-direction: column;
@@ -291,10 +254,16 @@
       }
     }
 
-    /* Common Section Chrome */
+
     .section-block {
       padding: 96px 0;
       position: relative;
+    }
+
+    @media (max-width: 640px) {
+      .section-block {
+        padding: 56px 0;
+      }
     }
 
     .section-header {
@@ -303,7 +272,6 @@
       margin: 0 auto 52px;
     }
 
-    /* Variasi ritme: header About rata kiri, sisanya rata tengah (R-05). */
     .section-header--left {
       text-align: left;
       margin-left: 0;
@@ -328,7 +296,7 @@
       line-height: 1.65;
     }
 
-    /* Hero Section */
+    /* Bagian hero */
     .hero-section {
       min-height: 100svh;
       display: flex;
@@ -361,35 +329,11 @@
       color: #ffffff;
     }
 
-    .hero-typewriter-row {
-      display: inline-flex;
-      align-items: center;
-      min-height: 36px;
-      margin-bottom: 18px;
-      font-family: var(--font-mono);
+    .hero-role {
+      margin: 0 0 18px;
       font-size: clamp(1rem, 2vw, 1.25rem);
       font-weight: 600;
-      color: var(--col-accent-light);
-    }
-
-    .hero-typewriter-prefix {
-      color: var(--col-accent);
-      margin-right: 8px;
-    }
-
-    .hero-typewriter-cursor {
-      display: inline-block;
-      width: 2.5px;
-      height: 1.15em;
-      margin-left: 4px;
-      background: var(--col-accent);
-      border-radius: 2px;
-      animation: cursor-blink 0.9s step-end infinite;
-    }
-
-    @keyframes cursor-blink {
-      0%, 50% { opacity: 1; }
-      51%, 100% { opacity: 0; }
+      color: var(--col-white);
     }
 
     .hero-lead {
@@ -426,23 +370,19 @@
     }
 
     .btn-primary {
-      /* Satu aksen oranye, solid tanpa gradient; teks gelap demi kontras (R-25). */
       background: var(--col-accent);
       color: #1a0e00;
-      box-shadow: 0 8px 24px rgba(255, 122, 0, 0.28);
     }
 
     .btn-primary:hover {
       transform: translateY(-2px);
       background: var(--col-accent-light);
-      box-shadow: 0 12px 30px rgba(255, 122, 0, 0.38);
     }
 
     .btn-secondary {
       background: rgba(255, 255, 255, 0.04);
       border-color: rgba(255, 255, 255, 0.14);
-      color: #dbeafe;
-      backdrop-filter: blur(8px);
+      color: var(--col-white);
     }
 
     .btn-secondary:hover {
@@ -479,7 +419,7 @@
       border-color: rgba(255, 158, 69, 0.5);
     }
 
-    /* Interactive Physics Lanyard Card */
+
     .hero-lanyard-col {
       display: flex;
       flex-direction: column;
@@ -528,11 +468,10 @@
       width: 100%;
       padding: 10px;
       border-radius: 18px;
-      background: linear-gradient(155deg, #171b27 0%, #0b0d14 60%, #151926 100%);
+      background: #181818;
       border: 1px solid rgba(255, 255, 255, 0.16);
       box-shadow:
         0 26px 60px rgba(0, 0, 0, 0.68),
-        0 0 38px rgba(255, 122, 0, 0.14),
         inset 0 1px 0 rgba(255, 255, 255, 0.22);
       cursor: grab;
       touch-action: none;
@@ -545,17 +484,16 @@
       cursor: grabbing;
       box-shadow:
         0 34px 72px rgba(0, 0, 0, 0.78),
-        0 0 46px rgba(255, 122, 0, 0.22),
         inset 0 1px 0 rgba(255, 255, 255, 0.28);
     }
 
-    /* Punch hole & metallic clasp tab at top of card */
+
     .lanyard-slot-hole {
       width: 44px;
       height: 10px;
       margin: 2px auto 8px;
       border-radius: 999px;
-      background: #050510;
+      background: #0f0f0f;
       border: 1px solid rgba(255, 255, 255, 0.18);
       box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.9);
       position: relative;
@@ -571,7 +509,7 @@
       border: 1px solid rgba(18, 21, 32, 0.14);
     }
 
-    /* Subtle vintage paper grain lines */
+
     .lanyard-poster::before {
       content: '';
       position: absolute;
@@ -589,18 +527,6 @@
       margin-bottom: 4px;
       position: relative;
       z-index: 1;
-    }
-
-    .poster-tag {
-      display: inline-block;
-      padding: 2px 7px;
-      background: #141824;
-      color: #f4efe4;
-      font-family: var(--font-mono);
-      font-size: 0.6rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      border-radius: 3px;
     }
 
     .poster-school {
@@ -627,7 +553,7 @@
 
     .poster-body-grid {
       display: grid;
-      grid-template-columns: 1fr 26px;
+      grid-template-columns: 1fr;
       gap: 6px;
       align-items: stretch;
       position: relative;
@@ -669,22 +595,6 @@
       box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
     }
 
-    .poster-vertical-role {
-      writing-mode: vertical-rl;
-      transform: rotate(180deg);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: var(--font-display);
-      font-size: 0.88rem;
-      font-weight: 800;
-      letter-spacing: 0.06em;
-      color: #141824;
-      text-transform: uppercase;
-      border-left: 1.5px solid rgba(20, 24, 36, 0.2);
-      padding-left: 3px;
-    }
-
     .poster-footer {
       margin-top: 8px;
       padding: 7px 9px;
@@ -707,12 +617,12 @@
     }
 
     .poster-footer-slogan {
-      font-family: var(--font-mono);
-      font-size: 0.5rem;
+      font-family: var(--font-display);
+      font-size: 0.62rem;
       color: #a8b4cc;
       text-align: right;
       line-height: 1.25;
-      max-width: 112px;
+      max-width: 150px;
     }
 
     .lanyard-shine {
@@ -724,7 +634,7 @@
       opacity: 0.7;
     }
 
-    /* Hint statis, tanpa pill dan tanpa animasi naik-turun tanpa henti (R-19). */
+    /* Petunjuk tarik kartu, statis. */
     .lanyard-hint {
       margin-top: 10px;
       text-align: center;
@@ -778,7 +688,7 @@
       }
     }
 
-    /* About Section */
+    /* Bagian Tentang */
     .about-split {
       display: grid;
       grid-template-columns: minmax(260px, 0.85fr) 1.15fr;
@@ -852,7 +762,7 @@
       gap: 8px;
       padding: 6px 13px;
       border-radius: 999px;
-      background: rgba(12, 18, 36, 0.82);
+      background: rgba(24, 24, 24, 0.9);
       border: 1px solid var(--col-border);
       color: var(--col-muted);
       font-family: var(--font-mono);
@@ -860,7 +770,7 @@
       cursor: pointer;
     }
 
-    /* Dot menandai state nyata (foto asli vs kartun): tanpa glow (R-13). */
+    /* Titik penanda foto asli vs kartun. */
     .about-morph-caption-dot {
       width: 7px;
       height: 7px;
@@ -874,11 +784,10 @@
     }
 
     .about-bio-card {
-      background: linear-gradient(145deg, rgba(16, 24, 46, 0.72), rgba(7, 11, 26, 0.85));
+      background: #181818;
       border: 1px solid var(--col-border);
       border-radius: 24px;
       padding: clamp(22px, 3vw, 34px);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
     }
 
     .about-bio-heading {
@@ -902,7 +811,7 @@
       margin-bottom: 22px;
     }
 
-    /* Education & Experience */
+    /* Pendidikan & Pengalaman */
     .edu-exp-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -931,9 +840,8 @@
       gap: 16px;
       padding: 18px 20px;
       border-radius: 18px;
-      background: linear-gradient(135deg, rgba(18, 27, 44, 0.85), rgba(10, 16, 30, 0.88));
+      background: #181818;
       border: 1px solid var(--col-border);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
       transition: border-color 0.25s ease, transform 0.25s ease;
     }
 
@@ -990,69 +898,10 @@
       color: var(--col-accent-pale);
     }
 
-    /* Statistik: satu strip datar, bukan 4 kartu identik (R-14).
-       Angka 210+ yang oranye karena itu bukti pemakaian nyata. */
-    .stats-strip {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      border: 1px solid var(--col-border);
-      border-radius: 18px;
-      background: var(--col-surface-solid);
-      overflow: hidden;
-    }
-
-    .stat-cell {
-      padding: 22px 20px 20px;
-    }
-
-    .stat-cell + .stat-cell {
-      border-left: 1px solid var(--col-border);
-    }
-
-    .stat-number {
-      display: block;
-      font-family: var(--font-display);
-      font-size: clamp(1.9rem, 3vw, 2.5rem);
-      font-weight: 800;
-      letter-spacing: -0.04em;
-      line-height: 1;
-      color: var(--col-white);
-    }
-
-    .stat-number--accent {
-      color: var(--col-accent);
-    }
-
-    .stat-label {
-      display: block;
-      margin: 10px 0 4px;
-      font-family: var(--font-display);
-      font-size: 0.86rem;
-      font-weight: 700;
-      color: #e2e8f0;
-    }
-
-    .stat-desc {
-      margin: 0;
-      font-size: 0.84rem;
-      color: var(--col-dim);
-      line-height: 1.45;
-    }
-
     @media (max-width: 960px) {
       .about-split {
         grid-template-columns: 1fr;
         gap: 28px;
-      }
-      .stats-strip {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-      .stat-cell:nth-child(3) {
-        border-left: none;
-      }
-      .stat-cell:nth-child(3),
-      .stat-cell:nth-child(4) {
-        border-top: 1px solid var(--col-border);
       }
     }
 
@@ -1062,17 +911,7 @@
       }
     }
 
-    @media (max-width: 480px) {
-      .stats-strip {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 0;
-      }
-      .stat-cell {
-        padding: 16px;
-      }
-    }
-
-    /* Portfolio Section */
+    /* Bagian Proyek */
     .portfolio-tabs-wrap {
       display: flex;
       justify-content: center;
@@ -1085,9 +924,8 @@
       gap: 6px;
       padding: 6px;
       border-radius: 16px;
-      background: rgba(12, 18, 36, 0.78);
+      background: #181818;
       border: 1px solid var(--col-border);
-      backdrop-filter: blur(12px);
     }
 
     .portfolio-tab {
@@ -1113,7 +951,6 @@
     .portfolio-tab[aria-selected="true"] {
       background: var(--col-accent);
       color: #1a0e00;
-      box-shadow: 0 6px 20px rgba(255, 122, 0, 0.3);
     }
 
     .portfolio-panel[hidden] {
@@ -1131,7 +968,7 @@
       flex-direction: column;
       border-radius: 22px;
       overflow: hidden;
-      background: linear-gradient(145deg, rgba(15, 22, 42, 0.9), rgba(7, 11, 26, 0.94));
+      background: #181818;
       border: 1px solid var(--col-border);
       box-shadow: 0 18px 44px rgba(0, 0, 0, 0.4);
       transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.28s ease, box-shadow 0.28s ease;
@@ -1143,7 +980,7 @@
       box-shadow: 0 24px 56px rgba(0, 0, 0, 0.55);
     }
 
-    /* KelasX jadi unggulan: paling lebar karena paling sering dipakai (R-14). */
+    /* KelasX jadi unggulan: paling lebar. */
     .project-card--featured {
       grid-column: 1 / -1;
     }
@@ -1163,88 +1000,12 @@
       border-bottom: 1px solid var(--col-border);
     }
 
-    /* Preview disatukan: satu permukaan gelap netral, bukan 4 gradient warna (R-29).
-       Bedanya antar proyek ada di isi dan susunan, bukan warna. */
+    /* Preview disatukan: satu permukaan gelap netral. */
     .project-preview--kelasx,
     .project-preview--skb25,
     .project-preview--lifeos,
     .project-preview--bayangkanaja {
-      background: #0a0f22;
-    }
-
-    .project-preview-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      position: relative;
-      z-index: 2;
-    }
-
-    .project-window-dots {
-      display: inline-flex;
-      gap: 6px;
-    }
-
-    .project-window-dots span {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.32);
-    }
-
-    /* Label LIVE datar, tanpa dot berdenyut dan tanpa pill (R-09, R-13).
-       Situsnya memang live, jadi tidak butuh penanda berkedip. */
-    .live-badge {
-      color: var(--col-muted);
-      font-family: var(--font-mono);
-      font-size: 0.68rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-    }
-
-    .project-preview-mockup {
-      position: relative;
-      z-index: 2;
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      margin-top: auto;
-      padding: 12px 14px;
-      border-radius: 14px;
-      background: rgba(5, 8, 20, 0.62);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      backdrop-filter: blur(8px);
-    }
-
-    .project-preview-icon {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-      background: rgba(255, 255, 255, 0.08);
-      color: #fff;
-    }
-
-    .project-preview-meta {
-      min-width: 0;
-    }
-
-    .project-preview-domain {
-      display: block;
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      color: var(--col-white);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .project-preview-tagline {
-      display: block;
-      font-size: 0.82rem;
-      color: var(--col-muted);
+      background: #181818;
     }
 
     .project-body {
@@ -1255,12 +1016,19 @@
     }
 
     .project-title {
-      margin: 0 0 8px;
+      margin: 0 0 4px;
       font-family: var(--font-display);
       font-size: 1.38rem;
       font-weight: 800;
       color: var(--col-white);
       letter-spacing: -0.02em;
+    }
+
+    .project-domain {
+      margin: 0 0 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--col-muted);
     }
 
     .project-desc {
@@ -1285,7 +1053,7 @@
       border: 1px solid var(--col-border);
       font-family: var(--font-mono);
       font-size: 0.72rem;
-      color: #cbd5e1;
+      color: var(--col-muted);
     }
 
     .project-footer {
@@ -1321,7 +1089,7 @@
       flex-wrap: wrap;
     }
 
-    /* Screenshot asli situs live, bukan mockup (v3.5). */
+    /* Screenshot asli situs live, bukan mockup. */
     .project-preview-img {
       position: absolute;
       inset: 0;
@@ -1332,29 +1100,11 @@
       display: block;
     }
 
-    .project-preview-top--overlay {
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      z-index: 2;
-      padding: 12px 16px 22px;
-      background: linear-gradient(rgba(5, 8, 20, 0.6), rgba(5, 8, 20, 0));
+    .project-preview-img--video {
+      object-position: center;
     }
 
-    .project-preview-top--overlay .live-badge {
-      background: rgba(5, 8, 20, 0.72);
-      padding: 4px 9px;
-      border-radius: 7px;
-      color: #f0f0ff;
-    }
-
-    .project-preview-top--overlay .project-window-dots span {
-      background: rgba(255, 255, 255, 0.9);
-      box-shadow: 0 0 0 1px rgba(5, 8, 20, 0.3);
-    }
-
-    /* Tautan video kecil di kartu BayangkanAja (v3.5). */
+    /* Tautan video kecil di kartu BayangkanAja. */
     .project-video-links {
       flex-basis: 100%;
       display: flex;
@@ -1378,7 +1128,7 @@
       color: var(--col-accent-light);
     }
 
-    /* Musik Section (v3.5). */
+    /* Bagian Musik. */
     .music-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1486,15 +1236,14 @@
       color: var(--col-muted);
     }
 
-    /* Tech Stack Grid */
+    /* Grid teknologi */
     .tech-grid {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 16px;
     }
 
-    /* Tech stack dibuat daftar datar, bukan 12 kartu identik (R-14).
-       Logo tiap teknologi tetap karena itu memang identitasnya. */
+    /* Tech stack dibuat daftar datar. */
     .tech-card {
       position: relative;
       display: flex;
@@ -1532,7 +1281,7 @@
       color: var(--col-white);
     }
 
-    /* Catatan jujur di bawah nama, bukan pill badge (R-09). */
+    /* Catatan jujur di bawah nama. */
     .tech-learning-note {
       color: var(--col-dim);
       font-family: var(--font-mono);
@@ -1561,7 +1310,7 @@
       }
     }
 
-    /* Contact Section */
+    /* Bagian Kontak */
     .contact-grid {
       display: grid;
       grid-template-columns: 0.95fr 1.05fr;
@@ -1589,9 +1338,8 @@
       gap: 14px;
       padding: 16px 18px;
       border-radius: 16px;
-      background: rgba(11, 17, 34, 0.8);
+      background: #181818;
       border: 1px solid var(--col-border);
-      backdrop-filter: blur(12px);
     }
 
     .contact-card-left {
@@ -1615,10 +1363,7 @@
 
     .contact-card-label {
       display: block;
-      font-family: var(--font-mono);
       font-size: 0.7rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
       color: var(--col-dim);
       margin-bottom: 2px;
     }
@@ -1688,9 +1433,8 @@
     .contact-form-card {
       padding: clamp(22px, 3vw, 32px);
       border-radius: 22px;
-      background: linear-gradient(145deg, rgba(15, 22, 42, 0.86), rgba(8, 12, 28, 0.92));
+      background: #181818;
       border: 1px solid var(--col-border);
-      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.42);
     }
 
     .form-row-2 {
@@ -1719,7 +1463,7 @@
       padding: 12px 14px;
       border-radius: 12px;
       border: 1px solid rgba(255, 255, 255, 0.12);
-      background: rgba(5, 5, 16, 0.72);
+      background: #0f0f0f;
       color: var(--col-white);
       font-family: var(--font-body);
       font-size: 0.94rem;
@@ -1753,14 +1497,12 @@
       align-items: center;
       justify-content: center;
       gap: 9px;
-      box-shadow: 0 10px 28px rgba(255, 122, 0, 0.28);
-      transition: transform 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
+      transition: transform 0.22s ease, background 0.22s ease;
     }
 
     .form-submit-btn:hover {
       transform: translateY(-2px);
       background: var(--col-accent-light);
-      box-shadow: 0 14px 34px rgba(255, 122, 0, 0.38);
     }
 
     .form-feedback {
@@ -1803,7 +1545,7 @@
     /* Footer */
     .site-footer {
       border-top: 1px solid var(--col-border);
-      background: rgba(5, 5, 16, 0.85);
+      background: #0f0f0f;
       padding: 36px 0 42px;
       margin-top: 24px;
     }
@@ -1862,22 +1604,13 @@
 
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      .hero-typewriter-cursor { animation: none; opacity: 1; }
     }
   </style>
 </head>
 <body>
-  <canvas id="starfield" aria-hidden="true"></canvas>
-
-  <!-- Floating Glass Pill Navbar -->
   <header class="navbar-root" id="navbarRoot">
     <nav class="navbar-pill" aria-label="Navigasi utama">
-      <a href="#home" class="navbar-brand">
-        <span class="navbar-brand-mark">
-          IM
-        </span>
-        <span>IksanDev.</span>
-      </a>
+      <a href="#home" class="navbar-brand">Iksan Maulana</a>
 
       <div class="navbar-links" id="desktopNavLinks">
         <a href="#home" class="navbar-link is-active" data-nav="home">Beranda</a>
@@ -1911,22 +1644,17 @@
   </header>
 
   <main class="page-shell">
-    <!-- Hero Section -->
+    <!-- Bagian hero -->
     <section id="home" class="hero-section">
       <div class="container">
         <div class="hero-grid">
-          <!-- Left / Below on mobile: Text Content -->
           <div class="hero-text-col" id="heroTextCol">
             <h1 class="hero-name-title">IKSAN MAULANA</h1>
 
-            <div class="hero-typewriter-row" aria-live="polite">
-              <span class="hero-typewriter-prefix">&gt;</span>
-              <span id="typewriterText">Web Developer</span>
-              <span class="hero-typewriter-cursor" aria-hidden="true"></span>
-            </div>
+            <p class="hero-role">Web developer dan pembuat channel BayangkanAja</p>
 
             <p class="hero-lead">
-              Kelas X di SKB 25, Jakarta. KelasX dipakai 23 teman sekelas setiap hari. Website sekolah saya dipakai 187 siswa. Saya tes semuanya di HP sampai rapi.
+              Saya siswa Kelas X di SKB 25 Jakarta. Saya membuat website kelas saya, KelasX, dan website sekolah yang diminta wali kelas.
             </p>
 
             <div class="hero-actions">
@@ -1977,7 +1705,6 @@
             </div>
           </div>
 
-          <!-- Right / Top on mobile: Interactive Lanyard Card -->
           <div class="hero-lanyard-col">
             <div class="lanyard-stage" id="lanyardStage">
               <svg class="lanyard-svg" id="lanyardSvg" aria-hidden="true">
@@ -1988,24 +1715,22 @@
                     <stop offset="100%" stop-color="#0b0d14" />
                   </linearGradient>
                   <linearGradient id="claspMetal" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stop-color="#e2e8f0" />
+                    <stop offset="0%" stop-color="#f5f5f5" />
                     <stop offset="50%" stop-color="#94a3b8" />
                     <stop offset="100%" stop-color="#475569" />
                   </linearGradient>
                 </defs>
-                <!-- Outer strap border + main dark strap -->
                 <path id="strapShadow" fill="none" stroke="rgba(0,0,0,0.6)" stroke-width="34" stroke-linecap="round" />
                 <path id="strapBody" fill="none" stroke="url(#strapGrad)" stroke-width="28" stroke-linecap="round" />
                 <path id="strapCurve" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="26" stroke-dasharray="1 0" />
-                <text fill="#e2e8f0" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" letter-spacing="1.6" dominant-baseline="central">
+                <text fill="#f5f5f5" font-family="Plus Jakarta Sans, sans-serif" font-size="9.5" font-weight="700" letter-spacing="1.6" dominant-baseline="central">
                   <textPath id="strapTextPath" href="#strapCurve" startOffset="12%">
-                    IKSAN MAULANA  •  IKSAN MAULANA  •  IKSAN MAULANA  •  IKSAN MAULANA  •  IKSAN MAULANA
+                    SKB 25 JAKARTA • KELAS X • SKB 25 JAKARTA • KELAS X
                   </textPath>
                 </text>
-                <!-- Metallic clamp & ring -->
                 <g id="lanyardClasp">
                   <rect id="claspPlate" x="0" y="0" width="32" height="16" rx="4" fill="url(#claspMetal)" stroke="#1e293b" stroke-width="1.2" />
-                  <circle id="claspRing" cx="0" cy="0" r="8" fill="none" stroke="#cbd5e1" stroke-width="2.6" />
+                  <circle id="claspRing" cx="0" cy="0" r="8" fill="none" stroke="#a3a3a3" stroke-width="2.6" />
                 </g>
               </svg>
 
@@ -2014,23 +1739,21 @@
                   <div class="lanyard-slot-hole" aria-hidden="true"></div>
                   <div class="lanyard-poster">
                     <div class="poster-top-meta">
-                      <span class="poster-tag">WEB DEV</span>
                       <span class="poster-school">SKB 25 • JAKARTA</span>
                     </div>
 
-                    <div class="poster-headline">DEVELOPER</div>
+                    <div class="poster-headline">IKSAN</div>
 
                     <div class="poster-body-grid">
                       <div class="poster-photo-frame">
                         <img src="foto.jpg" alt="Foto Iksan Maulana" draggable="false" />
                         <div class="poster-name-ribbon">IKSAN MAULANA</div>
                       </div>
-                      <div class="poster-vertical-role">WEB DEVELOPER</div>
                     </div>
 
                     <div class="poster-footer">
                       <span class="poster-footer-title">PORTFOLIO</span>
-                      <span class="poster-footer-slogan">Dibangun dengan bantuan AI.</span>
+                      <span class="poster-footer-slogan">kelasx.my.id · skb25.my.id</span>
                     </div>
                   </div>
                   <div class="lanyard-shine" aria-hidden="true"></div>
@@ -2043,25 +1766,21 @@
       </div>
     </section>
 
-    <!-- About Section -->
+    <!-- Bagian Tentang -->
     <section id="about" class="section-block">
       <div class="container">
         <div class="section-header section-header--left">
-          <h2 class="section-title">Iksan Maulana</h2>
-          <p class="section-subtitle">
-            Kelas X di SKB 25 Jakarta. Website-nya dipakai orang beneran: teman sekelas, satu sekolah, sampai penonton YouTube.
-          </p>
+          <h2 class="section-title">Tentang</h2>
         </div>
 
         <div class="about-split">
-          <!-- Auto-Morphing Portrait -->
           <div class="about-portrait-stage">
             <div
               class="about-morph-frame"
               id="aboutMorphFrame"
               role="button"
               tabindex="0"
-              aria-label="Foto Iksan Maulana yang berganti otomatis antara foto asli dan avatar kartun. Klik untuk ganti."
+              aria-label="Foto Iksan Maulana. Klik untuk lihat versi kartun."
             >
               <img src="foto.jpg" alt="Foto Iksan Maulana" class="about-morph-img about-morph-img--real" />
               <img src="avatar-kartun.jpg" alt="Avatar kartun Iksan Maulana" class="about-morph-img about-morph-img--cartoon" />
@@ -2069,22 +1788,19 @@
 
             <button type="button" class="about-morph-caption" id="aboutMorphBtn">
               <span class="about-morph-caption-dot" aria-hidden="true"></span>
-              <span id="aboutMorphLabel">Foto Asli • klik untuk morph</span>
+              <span id="aboutMorphLabel">Klik untuk lihat versi kartun</span>
             </button>
           </div>
 
           <!-- Bio -->
           <div class="about-bio-card">
             <p class="about-bio-copy">
-              Saya Iksan, siswa Paket C (Kelas X) di SKB 25, Jakarta. Saya membuat website, lalu saya tes sendiri di HP sampai rapi.
-            </p>
-            <p class="about-bio-copy">
-              Yang sudah saya buat: KelasX, dipakai 23 teman sekelas setiap hari untuk jadwal dan tugas. Website SKB 25, dipakai 187 siswa satu sekolah. LIFEOS, saya pakai sendiri untuk mengatur kegiatan. BayangkanAja, channel YouTube saya.
+              Saya Iksan, siswa Paket C (Kelas X) di SKB 25, Jakarta. Saya membuat website, lalu saya tes sendiri di HP sampai rapi. Website sekolah saya dibuat karena diminta langsung sama wali kelas.
             </p>
           </div>
         </div>
 
-        <!-- Education & Experience -->
+        <!-- Pendidikan & Pengalaman -->
         <div class="edu-exp-grid">
           <div class="edu-exp-col">
             <h3>
@@ -2141,42 +1857,16 @@
           </div>
         </div>
 
-        <!-- Statistik: satu strip datar, angka jujur dari data nyata -->
-        <div class="stats-strip" aria-label="Statistik pencapaian">
-          <div class="stat-cell">
-            <strong class="stat-number">4</strong>
-            <h4 class="stat-label">Proyek selesai</h4>
-            <p class="stat-desc">KelasX, SKB 25, LIFEOS, BayangkanAja</p>
-          </div>
-
-          <div class="stat-cell">
-            <strong class="stat-number">3</strong>
-            <h4 class="stat-label">Website live</h4>
-            <p class="stat-desc">kelasx.my.id, skb25.my.id, LIFEOS</p>
-          </div>
-
-          <div class="stat-cell">
-            <strong class="stat-number stat-number--accent">210+</strong>
-            <h4 class="stat-label">Pengguna</h4>
-            <p class="stat-desc">187 siswa SKB 25 + 23 siswa KelasX</p>
-          </div>
-
-          <div class="stat-cell">
-            <strong class="stat-number">10+</strong>
-            <h4 class="stat-label">Teknologi dipakai</h4>
-            <p class="stat-desc">React, TypeScript, Supabase, dan lainnya</p>
-          </div>
-        </div>
       </div>
     </section>
 
-    <!-- Portfolio Section -->
+    <!-- Bagian Proyek -->
     <section id="portfolio" class="section-block">
       <div class="container">
         <div class="section-header">
           <h2 class="section-title">Karya &amp; Teknologi</h2>
           <p class="section-subtitle">
-            Empat proyek, semuanya live dan dipakai. KelasX paling ramai, dipakai 23 teman sekelas setiap hari.
+            Dua website untuk kelas dan sekolah, satu aplikasi pribadi, dan satu channel YouTube.
           </p>
         </div>
 
@@ -2215,26 +1905,18 @@
           </div>
         </div>
 
-        <!-- Panel 1: 4 Projects ONLY -->
         <div id="panelProjects" class="portfolio-panel" role="tabpanel" aria-labelledby="tabProjects">
           <div class="projects-grid">
             <!-- 1. KelasX -->
             <article class="project-card project-card--featured">
               <div class="project-preview project-preview--kelasx">
                 <img class="project-preview-img" src="assets/screenshot-kelasx.jpg" alt="Tampilan Beranda website KelasX" loading="lazy">
-                <div class="project-preview-top project-preview-top--overlay">
-                  <span class="project-window-dots" aria-hidden="true">
-                    <span></span><span></span><span></span>
-                  </span>
-                  <span class="live-badge">
-                    LIVE
-                  </span>
-                </div>
               </div>
               <div class="project-body">
                 <h3 class="project-title">KelasX</h3>
+                <p class="project-domain">kelasx.my.id</p>
                 <p class="project-desc">
-                  Website kelas untuk 23 teman sekelas. Jadwal, pengumuman, kas, sampai AI chat untuk tanya tugas, semuanya di satu tempat dan dipakai setiap hari.
+                  Website kelas untuk 23 teman sekelas: jadwal, pengumuman, kas, dan AI chat untuk tanya tugas.
                 </p>
                 <div class="project-tags">
                   <span class="project-tag">Jadwal</span>
@@ -2254,17 +1936,10 @@
             <article class="project-card">
               <div class="project-preview project-preview--skb25">
                 <img class="project-preview-img" src="assets/screenshot-skb25.jpg" alt="Tampilan Beranda website SKB 25" loading="lazy">
-                <div class="project-preview-top project-preview-top--overlay">
-                  <span class="project-window-dots" aria-hidden="true">
-                    <span></span><span></span><span></span>
-                  </span>
-                  <span class="live-badge">
-                    LIVE
-                  </span>
-                </div>
               </div>
               <div class="project-body">
                 <h3 class="project-title">SKB 25</h3>
+                <p class="project-domain">skb25.my.id</p>
                 <p class="project-desc">
                   Website resmi sekolah, diminta langsung sama wali kelas. Pengumuman, jadwal 210 pertemuan, struktur organisasi, dan prestasi, buat 187 siswa Paket A, B, dan C.
                 </p>
@@ -2285,32 +1960,13 @@
             <!-- 3. LIFEOS -->
             <article class="project-card">
               <div class="project-preview project-preview--lifeos">
-                <div class="project-preview-top">
-                  <span class="project-window-dots" aria-hidden="true">
-                    <span></span><span></span><span></span>
-                  </span>
-                  <span class="live-badge">
-                    LIVE
-                  </span>
-                </div>
-                <div class="project-preview-mockup">
-                  <div class="project-preview-icon" aria-hidden="true">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#F0F0FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                      <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
-                      <line x1="8" y1="21" x2="16" y2="21"></line>
-                      <line x1="12" y1="17" x2="12" y2="21"></line>
-                    </svg>
-                  </div>
-                  <div class="project-preview-meta">
-                    <span class="project-preview-domain">lifeos-two-theta.vercel.app</span>
-                    <span class="project-preview-tagline">Personal Operating System</span>
-                  </div>
-                </div>
+                <img class="project-preview-img" src="assets/screenshot-lifeos.jpg" alt="Tampilan halaman login LIFEOS" loading="lazy">
               </div>
               <div class="project-body">
                 <h3 class="project-title">LIFEOS</h3>
+                <p class="project-domain">lifeos-two-theta.vercel.app</p>
                 <p class="project-desc">
-                  Aplikasi untuk mengatur hariku sendiri: rutinitas, target belajar, catatan, dan progres kerja. Satu tempat, supaya tidak tercecer di banyak aplikasi.
+                  Aplikasi yang saya pakai sendiri untuk mencatat rutinitas, target belajar, catatan, dan progres kerja.
                 </p>
                 <div class="project-tags">
                   <span class="project-tag">Produktivitas</span>
@@ -2328,28 +1984,11 @@
             <!-- 4. BayangkanAja -->
             <article class="project-card">
               <div class="project-preview project-preview--bayangkanaja">
-                <div class="project-preview-top">
-                  <span class="project-window-dots" aria-hidden="true">
-                    <span></span><span></span><span></span>
-                  </span>
-                  <span class="live-badge">
-                    LIVE
-                  </span>
-                </div>
-                <div class="project-preview-mockup">
-                  <div class="project-preview-icon" aria-hidden="true">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="#F0F0FF">
-                      <path d="M23.5 6.2a3.01 3.01 0 0 0-2.12-2.13C19.5 3.56 12 3.56 12 3.56s-7.5 0-9.38.51A3.01 3.01 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3.01 3.01 0 0 0 2.12 2.13c1.88.51 9.38.51 9.38.51s7.5 0 9.38-.51a3.01 3.01 0 0 0 2.12-2.13A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.27 3.6-6.27 3.6Z"/>
-                    </svg>
-                  </div>
-                  <div class="project-preview-meta">
-                    <span class="project-preview-domain">youtube.com/@BayangkanAjaID</span>
-                    <span class="project-preview-tagline">Channel YouTube</span>
-                  </div>
-                </div>
+                <img class="project-preview-img project-preview-img--video" src="assets/thumbnail-pulau-kosong.jpg" alt="Thumbnail video Part 3 Pulau Kosong" loading="lazy">
               </div>
               <div class="project-body">
                 <h3 class="project-title">BayangkanAja</h3>
+                <p class="project-domain">YouTube · @BayangkanAjaID</p>
                 <p class="project-desc">
                   Channel YouTube saya. Shorts berseri soal pulau kosong, setiap bagian endingnya voting, penonton yang menentukan lanjutannya. Ada juga video panjang.
                 </p>
@@ -2374,7 +2013,6 @@
           </div>
         </div>
 
-        <!-- Panel 2: Tech Stack (12 items) -->
         <div id="panelTech" class="portfolio-panel" role="tabpanel" aria-labelledby="tabTech" hidden>
           <div class="tech-grid">
             <div class="tech-card">
@@ -2393,7 +2031,7 @@
               <div class="tech-icon" aria-hidden="true">
                 <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
                   <rect x="2" y="2" width="20" height="20" rx="4" fill="#3178c6"></rect>
-                  <text x="12" y="16" text-anchor="middle" fill="#fff" font-family="Space Grotesk, sans-serif" font-size="10" font-weight="800">TS</text>
+                  <text x="12" y="16" text-anchor="middle" fill="#fff" font-family="'Plus Jakarta Sans', sans-serif" font-size="10" font-weight="800">TS</text>
                 </svg>
               </div>
               <span class="tech-name">TypeScript</span>
@@ -2403,7 +2041,7 @@
               <div class="tech-icon" aria-hidden="true">
                 <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
                   <rect x="2" y="2" width="20" height="20" rx="4" fill="#eab308"></rect>
-                  <text x="12" y="16" text-anchor="middle" fill="#111827" font-family="Space Grotesk, sans-serif" font-size="10" font-weight="800">JS</text>
+                  <text x="12" y="16" text-anchor="middle" fill="#111827" font-family="'Plus Jakarta Sans', sans-serif" font-size="10" font-weight="800">JS</text>
                 </svg>
               </div>
               <span class="tech-name">JavaScript</span>
@@ -2413,7 +2051,7 @@
               <div class="tech-icon" aria-hidden="true">
                 <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
                   <path d="M4 3h16l-1.5 16L12 21l-6.5-2L4 3Z" fill="#e34f26"></path>
-                  <text x="12" y="15" text-anchor="middle" fill="#fff" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="800">5</text>
+                  <text x="12" y="15" text-anchor="middle" fill="#fff" font-family="'Plus Jakarta Sans', sans-serif" font-size="8.5" font-weight="800">5</text>
                 </svg>
               </div>
               <span class="tech-name">HTML5</span>
@@ -2423,7 +2061,7 @@
               <div class="tech-icon" aria-hidden="true">
                 <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
                   <path d="M4 3h16l-1.5 16L12 21l-6.5-2L4 3Z" fill="#2563eb"></path>
-                  <text x="12" y="15" text-anchor="middle" fill="#fff" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="800">3</text>
+                  <text x="12" y="15" text-anchor="middle" fill="#fff" font-family="'Plus Jakarta Sans', sans-serif" font-size="8.5" font-weight="800">3</text>
                 </svg>
               </div>
               <span class="tech-name">CSS3</span>
@@ -2503,13 +2141,13 @@
       </div>
     </section>
 
-    <!-- Music Section -->
+    <!-- Bagian Musik -->
     <section id="musik" class="section-block">
       <div class="container">
-        <div class="section-header">
+        <div class="section-header section-header--left">
           <h2 class="section-title">Musik</h2>
           <p class="section-subtitle">
-            Lagu favorit saya.
+            Yang sering saya putar: Lalu Biru (Eleanor Whisper) dan Panasea (rumahsakit).
           </p>
         </div>
 
@@ -2517,7 +2155,7 @@
           <article class="music-card">
             <div class="music-row">
               <a class="music-artwork-link" href="https://music.apple.com/id/album/lalu-biru/1663982325?i=1663982820&uo=4" target="_blank" rel="noopener noreferrer" aria-label="Buka Lalu Biru di Apple Music">
-                <img class="music-artwork" src="https://is1-ssl.mzstatic.com/image/thumb/Music123/v4/33/68/20/33682093-8cf9-de01-1239-00f492ca5f00/cover.jpg/600x600bb.jpg" alt="Artwork album Lalu Biru - Single" loading="lazy">
+                <img class="music-artwork" src="assets/artwork-lalu-biru.jpg" alt="Artwork album Lalu Biru - Single" loading="lazy">
               </a>
               <div class="music-info">
                 <h3 class="music-title">Lalu Biru</h3>
@@ -2536,7 +2174,7 @@
           <article class="music-card">
             <div class="music-row">
               <a class="music-artwork-link" href="https://music.apple.com/id/album/panasea/1773796762?i=1773796764&uo=4" target="_blank" rel="noopener noreferrer" aria-label="Buka Panasea di Apple Music">
-                <img class="music-artwork" src="https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/f8/fc/2f/f8fc2fa8-1035-63c5-d8d3-6678452711d8/575.jpg/600x600bb.jpg" alt="Artwork album Panasea - Single" loading="lazy">
+                <img class="music-artwork" src="assets/artwork-panasea.jpg" alt="Artwork album Panasea - Single" loading="lazy">
               </a>
               <div class="music-info">
                 <h3 class="music-title">Panasea</h3>
@@ -2557,10 +2195,10 @@
       </div>
     </section>
 
-    <!-- Contact Section -->
+    <!-- Bagian Kontak -->
     <section id="contact" class="section-block">
       <div class="container">
-        <div class="section-header">
+        <div class="section-header section-header--left">
           <h2 class="section-title">Hubungi Saya</h2>
           <p class="section-subtitle">
             Mau membuat website untuk kelas, sekolah, atau usaha kecil? Email saya di bawah, biasanya saya balas cepat.
@@ -2583,7 +2221,7 @@
                 </div>
                 <div>
                   <span class="contact-card-label">Email</span>
-                  <a href="mailto:iksanmaulana5411@gmail.com" class="contact-card-value">iksanmaulana5411@gmail.com</a>
+                  <a href="mailto:iksanmaulana5411@gmail.com" class="contact-card-value">iksanmaulana5411@<wbr>gmail.com</a>
                 </div>
               </div>
               <button type="button" class="copy-btn" id="copyEmailBtn">Salin</button>
@@ -2694,60 +2332,7 @@
     (() => {
       'use strict';
 
-      /* 1. Starfield Canvas */
-      const canvas = document.getElementById('starfield');
-      const ctx = canvas ? canvas.getContext('2d') : null;
-      let stars = [];
-      let w = 0;
-      let h = 0;
-
-      function initStars() {
-        if (!canvas || !ctx) return;
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        w = window.innerWidth;
-        h = window.innerHeight;
-        canvas.width = Math.floor(w * dpr);
-        canvas.height = Math.floor(h * dpr);
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-        const count = Math.min(130, Math.max(60, Math.floor((w * h) / 14000)));
-        stars = Array.from({ length: count }, () => ({
-          x: Math.random() * w,
-          y: Math.random() * h,
-          r: Math.random() * 1.45 + 0.35,
-          alpha: Math.random() * 0.65 + 0.2,
-          phase: Math.random() * Math.PI * 2,
-          speed: Math.random() * 0.015 + 0.006,
-          tint: Math.random() > 0.78 ? 'rgba(255, 178, 106,' : 'rgba(240, 240, 255,'
-        }));
-      }
-
-      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-      function renderStars() {
-        if (!ctx) return;
-        ctx.clearRect(0, 0, w, h);
-        for (let i = 0; i < stars.length; i++) {
-          const s = stars[i];
-          s.phase += s.speed;
-          const a = prefersReducedMotion
-            ? s.alpha
-            : Math.max(0.12, Math.min(0.95, s.alpha + Math.sin(s.phase) * 0.25));
-          ctx.beginPath();
-          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-          ctx.fillStyle = `${s.tint} ${a.toFixed(3)})`;
-          ctx.fill();
-        }
-        if (!prefersReducedMotion) {
-          requestAnimationFrame(renderStars);
-        }
-      }
-
-      initStars();
-      renderStars();
-      window.addEventListener('resize', initStars);
-
-      /* 2. Floating Navbar & Active Section Highlight */
+      /* Navbar dan penanda section aktif */
       const navbarRoot = document.getElementById('navbarRoot');
       const navToggleBtn = document.getElementById('navToggleBtn');
       const mobileNavDrawer = document.getElementById('mobileNavDrawer');
@@ -2796,43 +2381,7 @@
         });
       }
 
-      /* 3. Typewriter Effect */
-      const typewriterEl = document.getElementById('typewriterText');
-      const roles = ['Web Developer', 'Bikin web bareng AI', 'Content Creator'];
-      let roleIdx = 0;
-      let charIdx = roles[0].length;
-      let deleting = true;
-
-      function tickTypewriter() {
-        if (!typewriterEl) return;
-        const word = roles[roleIdx];
-        if (!deleting) {
-          charIdx++;
-          typewriterEl.textContent = word.slice(0, charIdx);
-          if (charIdx >= word.length) {
-            deleting = true;
-            setTimeout(tickTypewriter, 1800);
-            return;
-          }
-          setTimeout(tickTypewriter, 70);
-        } else {
-          charIdx--;
-          typewriterEl.textContent = word.slice(0, charIdx);
-          if (charIdx <= 0) {
-            deleting = false;
-            roleIdx = (roleIdx + 1) % roles.length;
-            setTimeout(tickTypewriter, 320);
-            return;
-          }
-          setTimeout(tickTypewriter, 42);
-        }
-      }
-
-      if (!prefersReducedMotion && typewriterEl) {
-        setTimeout(tickTypewriter, 1600);
-      }
-
-      /* 4. Interactive Lanyard Pendulum Physics */
+      /* Fisika ayunan kartu lanyard */
       const stageEl = document.getElementById('lanyardStage');
       const cardWrapEl = document.getElementById('lanyardCardWrap');
       const cardEl = document.getElementById('lanyardCard');
@@ -2851,8 +2400,6 @@
         angVel: -0.35,
         isDragging: false
       };
-
-      window.__lanyardDebug = { ...physics };
 
       function getRestLayout() {
         if (!stageEl || !cardWrapEl) {
@@ -2923,7 +2470,7 @@
           physics.x = newX;
           physics.y = newY;
 
-          // Natural hang angle toward anchor while dragged
+          // Sudut gantung mengikuti tarikan
           const ropeLen = Math.max(85, layout.restY + physics.y);
           const targetAngle = Math.atan2(-physics.x, ropeLen) * 0.65 + Math.max(-0.28, Math.min(0.28, -dragVelX * 0.00022));
           physics.angle += (targetAngle - physics.angle) * 0.32;
@@ -2941,7 +2488,7 @@
           if (cardEl.hasPointerCapture && cardEl.hasPointerCapture(e.pointerId)) {
             cardEl.releasePointerCapture(e.pointerId);
           }
-          // Inject capped fling velocity on release
+          // Kecepatan lempar dibatasi saat dilepas
           physics.vx = Math.max(-950, Math.min(950, dragVelX * 0.52));
           physics.vy = Math.max(-850, Math.min(850, dragVelY * 0.48));
           physics.angVel += Math.max(-5.5, Math.min(5.5, -physics.vx * 0.0045));
@@ -2959,7 +2506,7 @@
         const layout = getRestLayout();
 
         if (!physics.isDragging) {
-          // Damped spring back to rest (0, 0)
+          // Pegas kembali ke posisi diam
           const kX = 52;
           const cX = 5.4;
           const kY = 68;
@@ -2973,7 +2520,7 @@
           physics.x += physics.vx * dt;
           physics.y += physics.vy * dt;
 
-          // Coupled damped pendulum equation for rotation
+          // Ayunan bandul untuk putaran
           const gOverL = 28;
           const angDamp = 2.6;
           const angAcc = -gOverL * Math.sin(physics.angle) - angDamp * physics.angVel - (ax * 0.0024);
@@ -2981,7 +2528,7 @@
           physics.angle += physics.angVel * dt;
         }
 
-        // Apply transform to card wrapper
+        // Terapkan posisi ke kartu
         const posX = physics.x;
         const posY = layout.restY + physics.y;
         const deg = (physics.angle * 180) / Math.PI;
@@ -2995,7 +2542,7 @@
           cardEl.style.transform = `rotateY(${tiltY.toFixed(2)}deg) rotateX(${tiltX.toFixed(2)}deg)`;
         }
 
-        // Update SVG strap & clasp geometry dynamically
+        // Perbarui tali dan pengait SVG
         const clipX = layout.ax + posX + Math.sin(physics.angle) * 8;
         const clipY = posY + 12;
         const midX = (layout.ax + clipX) * 0.5 + physics.x * 0.14;
@@ -3015,35 +2562,24 @@
           claspRingEl.setAttribute('cy', (clipY + 4).toFixed(1));
         }
 
-        window.__lanyardDebug = {
-          x: Number(physics.x.toFixed(2)),
-          y: Number(physics.y.toFixed(2)),
-          vx: Number(physics.vx.toFixed(2)),
-          vy: Number(physics.vy.toFixed(2)),
-          angle: Number(physics.angle.toFixed(4)),
-          angVel: Number(physics.angVel.toFixed(4)),
-          isDragging: physics.isDragging
-        };
-
         requestAnimationFrame(stepLanyard);
       }
 
       requestAnimationFrame(stepLanyard);
 
-      /* 5. About Photo Auto-Morph (foto.jpg <-> avatar-kartun.jpg every 4s) */
+      /* Foto Tentang berganti saat diklik */
       const morphFrame = document.getElementById('aboutMorphFrame');
       const morphBtn = document.getElementById('aboutMorphBtn');
       const morphLabel = document.getElementById('aboutMorphLabel');
       let showingCartoon = false;
-      let morphTimer = null;
 
       function renderMorphState() {
         if (!morphFrame || !morphBtn || !morphLabel) return;
         morphFrame.classList.toggle('show-cartoon', showingCartoon);
         morphBtn.classList.toggle('is-cartoon', showingCartoon);
         morphLabel.textContent = showingCartoon
-          ? 'Avatar Kartun • klik untuk morph'
-          : 'Foto Asli • klik untuk morph';
+          ? 'Klik untuk lihat foto asli'
+          : 'Klik untuk lihat versi kartun';
       }
 
       function toggleMorph() {
@@ -3051,17 +2587,9 @@
         renderMorphState();
       }
 
-      function startMorphTimer() {
-        if (morphTimer) clearInterval(morphTimer);
-        if (!prefersReducedMotion) {
-          morphTimer = setInterval(toggleMorph, 4000);
-        }
-      }
-
       if (morphFrame && morphBtn) {
         const handleManualMorph = () => {
           toggleMorph();
-          startMorphTimer();
         };
         morphFrame.addEventListener('click', handleManualMorph);
         morphFrame.addEventListener('keydown', (e) => {
@@ -3071,10 +2599,9 @@
           }
         });
         morphBtn.addEventListener('click', handleManualMorph);
-        startMorphTimer();
       }
 
-      /* 6. Portfolio Tabs (Projects / Tech Stack) */
+      /* Tab Proyek / Teknologi */
       const tabProjects = document.getElementById('tabProjects');
       const tabTech = document.getElementById('tabTech');
       const panelProjects = document.getElementById('panelProjects');
@@ -3095,7 +2622,7 @@
         tabTech.addEventListener('click', () => selectPortfolioTab('tech'));
       }
 
-      /* 7. Copy Email & Mailto Contact Form */
+      /* Salin email dan form kontak mailto */
       const copyEmailBtn = document.getElementById('copyEmailBtn');
       const contactForm = document.getElementById('contactForm');
       const formFeedback = document.getElementById('formFeedback');
@@ -3138,7 +2665,7 @@
           formFeedback.innerHTML = `Aplikasi email siap dibuka untuk mengirim pesan ke <strong>${TARGET_EMAIL}</strong>. Kalau belum terbuka otomatis, <a href="${mailtoHref}">klik link mailto ini</a>.`;
           formFeedback.classList.add('is-visible');
 
-          // Trigger mailto in a non-destructive anchor click
+          // Buka mailto lewat tautan sementara
           const tmpLink = document.createElement('a');
           tmpLink.href = mailtoHref;
           tmpLink.style.display = 'none';
