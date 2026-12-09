@@ -724,38 +724,8 @@
       filter: blur(0px);
     }
 
-    .about-morph-caption {
-      position: relative;
-      z-index: 3;
-      margin-top: 14px;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 13px;
-      border-radius: 999px;
-      background: rgba(24, 24, 24, 0.9);
-      border: 1px solid var(--col-border);
-      color: var(--col-muted);
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      cursor: pointer;
-    }
-
-    /* Titik penanda foto asli vs kartun. */
-    .about-morph-caption-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--col-muted);
-      transition: background 0.3s ease;
-    }
-
-    .about-morph-caption.is-cartoon .about-morph-caption-dot {
-      background: var(--col-accent);
-    }
-
     .about-bio-card {
-      background: #181818;
+      background: var(--col-surface);
       border: 1px solid var(--col-border);
       border-radius: 24px;
       padding: clamp(22px, 3vw, 34px);
@@ -811,7 +781,7 @@
       gap: 16px;
       padding: 18px 20px;
       border-radius: 18px;
-      background: #181818;
+      background: var(--col-surface);
       border: 1px solid var(--col-border);
       transition: border-color 0.25s ease, transform 0.25s ease;
     }
@@ -895,7 +865,7 @@
       flex-direction: column;
       border-radius: 22px;
       overflow: hidden;
-      background: #181818;
+      background: var(--col-surface);
       border: 1px solid var(--col-border);
       box-shadow: 0 18px 44px rgba(0, 0, 0, 0.4);
       transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.28s ease, box-shadow 0.28s ease;
@@ -932,7 +902,7 @@
     .project-preview--skb25,
     .project-preview--lifeos,
     .project-preview--bayangkanaja {
-      background: #181818;
+      background: var(--col-surface);
     }
 
     .project-body {
@@ -1207,7 +1177,7 @@
       gap: 14px;
       padding: 16px 18px;
       border-radius: 16px;
-      background: #181818;
+      background: var(--col-surface);
       border: 1px solid var(--col-border);
     }
 
@@ -1302,7 +1272,7 @@
     .contact-form-card {
       padding: clamp(22px, 3vw, 32px);
       border-radius: 22px;
-      background: #181818;
+      background: var(--col-surface);
       border: 1px solid var(--col-border);
     }
 
@@ -1332,7 +1302,7 @@
       padding: 12px 14px;
       border-radius: 12px;
       border: 1px solid rgba(255, 255, 255, 0.12);
-      background: #0f0f0f;
+      background: var(--col-bg);
       color: var(--col-white);
       font-family: var(--font-body);
       font-size: 0.94rem;
@@ -1414,7 +1384,7 @@
     /* Footer */
     .site-footer {
       border-top: 1px solid var(--col-border);
-      background: #0f0f0f;
+      background: var(--col-bg);
       padding: 36px 0 42px;
       margin-top: 24px;
     }
@@ -1648,11 +1618,6 @@
               <img src="foto.png" alt="Foto Iksan Maulana" class="about-morph-img about-morph-img--real" />
               <img src="avatar-kartun.jpg" alt="Avatar kartun Iksan Maulana" class="about-morph-img about-morph-img--cartoon" />
             </div>
-
-            <button type="button" class="about-morph-caption" id="aboutMorphBtn">
-              <span class="about-morph-caption-dot" aria-hidden="true"></span>
-              <span id="aboutMorphLabel">Klik untuk lihat versi kartun</span>
-            </button>
           </div>
 
           <!-- Bio -->
@@ -1676,9 +1641,23 @@
             <article class="timeline-card">
               <img class="timeline-logo" src="logo-skb25.jpg" alt="Logo SKB 25">
               <div class="timeline-body">
-                <h4>SKB 25, Jakarta</h4>
+                <h4>SKB 25 Jakarta Selatan</h4>
                 <p class="timeline-sub">Paket C (Kelas X)</p>
                 <span class="timeline-date">2025 sampai sekarang</span>
+              </div>
+            </article>
+            <article class="timeline-card">
+              <img class="timeline-logo" src="logo-skb25.jpg" alt="Logo SKB 25">
+              <div class="timeline-body">
+                <h4>SKB 25 Jakarta Selatan</h4>
+                <p class="timeline-sub">Paket B</p>
+              </div>
+            </article>
+            <article class="timeline-card">
+              <img class="timeline-logo" src="logo-mi-alhikmah.jpg" alt="Logo MI Al-Hikmah">
+              <div class="timeline-body">
+                <h4>MI Al-Hikmah</h4>
+                <p class="timeline-sub">Kalibata, Jakarta Selatan</p>
               </div>
             </article>
           </div>
@@ -2376,17 +2355,11 @@
 
       /* Foto Tentang berganti saat diklik */
       const morphFrame = document.getElementById('aboutMorphFrame');
-      const morphBtn = document.getElementById('aboutMorphBtn');
-      const morphLabel = document.getElementById('aboutMorphLabel');
       let showingCartoon = false;
 
       function renderMorphState() {
-        if (!morphFrame || !morphBtn || !morphLabel) return;
+        if (!morphFrame) return;
         morphFrame.classList.toggle('show-cartoon', showingCartoon);
-        morphBtn.classList.toggle('is-cartoon', showingCartoon);
-        morphLabel.textContent = showingCartoon
-          ? 'Klik untuk lihat foto asli'
-          : 'Klik untuk lihat versi kartun';
       }
 
       function toggleMorph() {
@@ -2394,18 +2367,14 @@
         renderMorphState();
       }
 
-      if (morphFrame && morphBtn) {
-        const handleManualMorph = () => {
-          toggleMorph();
-        };
-        morphFrame.addEventListener('click', handleManualMorph);
+      if (morphFrame) {
+        morphFrame.addEventListener('click', toggleMorph);
         morphFrame.addEventListener('keydown', (e) => {
           if (e.key === 'Enter' || e.key === ' ') {
             e.preventDefault();
-            handleManualMorph();
+            toggleMorph();
           }
         });
-        morphBtn.addEventListener('click', handleManualMorph);
       }
 
 
