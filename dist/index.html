@@ -596,10 +596,10 @@
       aspect-ratio: 4 / 4.35;
       border-radius: 6px;
       overflow: hidden;
-      background: transparent;
-      border: none;
+      background: radial-gradient(120% 90% at 50% 28%, #4b4b54 0%, #232328 55%, #101014 100%);
+      border: 1.5px solid #141824;
       transform: rotate(-1.5deg);
-      margin-top: -14px;
+      margin-top: 6px;
       z-index: 2;
     }
 
@@ -655,7 +655,7 @@
       border-radius: 6px;
       display: flex;
       align-items: center;
-      justify-content: space-between;
+      justify-content: center;
       gap: 8px;
       position: relative;
       z-index: 1;
@@ -666,15 +666,6 @@
       font-size: 0.9rem;
       font-weight: 800;
       letter-spacing: 0.02em;
-    }
-
-    .poster-footer-slogan {
-      font-family: var(--font-display);
-      font-size: 0.62rem;
-      color: #a8b4cc;
-      text-align: right;
-      line-height: 1.25;
-      max-width: 150px;
     }
 
     .lanyard-shine {
@@ -1710,7 +1701,6 @@
 
                     <div class="poster-footer">
                       <span class="poster-footer-title">PORTFOLIO</span>
-                      <span class="poster-footer-slogan">kelasx.my.id · skb25.my.id</span>
                     </div>
                   </div>
                   <div class="lanyard-shine" aria-hidden="true"></div>
