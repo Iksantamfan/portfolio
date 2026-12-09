@@ -2191,8 +2191,8 @@
         y: 0,
         vx: 0,
         vy: 0,
-        angle: 0.08, // gentle initial swing on load
-        angVel: -0.35,
+        angle: 0,
+        angVel: 0,
         isDragging: false
       };
 
@@ -2215,8 +2215,25 @@
         };
       }
 
+      // Kartu jatuh dari atas saat pertama masuk, kaya contoh
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const _dropLayout = getRestLayout();
+      const _dropCardH = (cardWrapEl && cardWrapEl.offsetHeight) || 355;
+      const drop = {
+        active: !prefersReducedMotion,
+        y: prefersReducedMotion ? 0 : -(_dropLayout.restY + _dropCardH + 140),
+        v: 0,
+        landed: false
+      };
+
+      // Sembunyikan kartu di atas layar sebelum frame pertama, biar tidak kedip di posisi diam
+      if (cardWrapEl && drop.active) {
+        cardWrapEl.style.transform = `translate3d(0px, ${(_dropLayout.restY + drop.y).toFixed(2)}px, 0)`;
+      }
+
       let dragOffsetX = 0;
       let dragOffsetY = 0;
+      let dragUpperY = -44;
       let lastPointerX = 0;
       let lastPointerY = 0;
       let lastPointerTime = 0;
@@ -2236,6 +2253,15 @@
           cardEl.setPointerCapture(e.pointerId);
           physics.isDragging = true;
           cardEl.classList.add('is-dragging');
+          // Kalau masih jatuh, pindahkan posisi jatuh ke pegas biar tidak loncat
+          if (drop.active) {
+            physics.y = drop.y;
+            physics.vy = drop.v;
+            drop.y = 0;
+            drop.v = 0;
+            drop.active = false;
+          }
+          dragUpperY = Math.min(-44, physics.y);
           dragOffsetX = e.clientX - physics.x;
           dragOffsetY = e.clientY - physics.y;
           lastPointerX = e.clientX;
@@ -2255,7 +2281,7 @@
           const rawY = e.clientY - dragOffsetY;
 
           const newX = clampSoft(rawX, layout.maxPullX);
-          const newY = Math.max(-44, clampSoft(rawY, layout.maxPullY));
+          const newY = Math.max(dragUpperY, clampSoft(rawY, layout.maxPullY));
 
           dragVelX = (e.clientX - lastPointerX) / dt;
           dragVelY = (e.clientY - lastPointerY) / dt;
@@ -2301,19 +2327,40 @@
         const layout = getRestLayout();
 
         if (!physics.isDragging) {
-          // Pegas kembali ke posisi diam
-          const kX = 52;
-          const cX = 5.4;
-          const kY = 68;
-          const cY = 7.2;
+          let ax = 0;
+          if (drop.active) {
+            // Fase jatuh: gravitasi + pantulan, pegas belum jalan
+            const g = 2600;
+            drop.v += g * dt;
+            drop.y += drop.v * dt;
+            if (drop.y >= 0) {
+              drop.y = 0;
+              if (Math.abs(drop.v) > 60) {
+                if (!drop.landed) {
+                  drop.landed = true;
+                  physics.angVel += Math.max(-3.2, Math.min(3.2, drop.v * 0.0016));
+                }
+                drop.v = -drop.v * 0.32;
+              } else {
+                drop.v = 0;
+                drop.active = false;
+              }
+            }
+          } else {
+            // Pegas kembali ke posisi diam
+            const kX = 52;
+            const cX = 5.4;
+            const kY = 68;
+            const cY = 7.2;
 
-          const ax = -kX * physics.x - cX * physics.vx;
-          const ay = -kY * physics.y - cY * physics.vy;
+            ax = -kX * physics.x - cX * physics.vx;
+            const ay = -kY * physics.y - cY * physics.vy;
 
-          physics.vx += ax * dt;
-          physics.vy += ay * dt;
-          physics.x += physics.vx * dt;
-          physics.y += physics.vy * dt;
+            physics.vx += ax * dt;
+            physics.vy += ay * dt;
+            physics.x += physics.vx * dt;
+            physics.y += physics.vy * dt;
+          }
 
           // Ayunan bandul untuk putaran
           const gOverL = 28;
@@ -2325,7 +2372,7 @@
 
         // Terapkan posisi ke kartu
         const posX = physics.x;
-        const posY = layout.restY + physics.y;
+        const posY = layout.restY + physics.y + drop.y;
         const deg = (physics.angle * 180) / Math.PI;
         const tiltY = Math.max(-14, Math.min(14, physics.vx * 0.015));
         const tiltX = Math.max(-10, Math.min(10, -physics.vy * 0.012));
