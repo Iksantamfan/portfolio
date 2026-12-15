@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Portofolio Iksan Maulana: website, produk digital, dan konten kreatif.">
 <meta name="theme-color" content="#f7f7f3">
-<meta name="portfolio-release" content="v3-sfx-dots-whatsapp">
+<meta name="portfolio-release" content="v3-motion-autosfx">
 <link rel="canonical" href="https://iksanmaulana.my.id/">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f0f0f'/%3E%3Crect x='4' y='4' width='56' height='56' rx='14' fill='%23FF7A00' fill-opacity='0.22' stroke='%23FF9E45' stroke-width='3'/%3E%3Ctext x='32' y='41' text-anchor='middle' fill='%23F5F5F5' font-family='sans-serif' font-size='26' font-weight='800'%3EIM%3C/text%3E%3C/svg%3E" />
 <title>Iksan Maulana | Portofolio</title>
@@ -27,20 +27,43 @@ h1{font-size:clamp(2.2rem,7.8vw,5rem);letter-spacing:-.052em;line-height:1.08;fo
 @media(min-width:1050px){.hero-inner{grid-template-columns:1fr 1fr;align-items:center}.hero h1{font-size:clamp(2.6rem,4.2vw,5rem)}}
 @media(max-width:720px){.nav{height:62px}.logo{font-size:22px}.hero{padding-bottom:11px}.hero-inner{gap:12px}.hero h1{font-size:9.05vw}.identity img{width:41px;height:48px}.reel{--slide:56vw;--shot:174px;--stage:336px;--folder:143px;--folderY:157px}.reel-slide{top:17px;border-radius:11px}.reel-caption small{display:none}.folder{padding:14px 18px 17px}.folder strong{font-size:23px}.controls{gap:4px}.controls button{padding-inline:6px;font-size:12px}.markers button{width:14px}.work{padding-top:46px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:17px 9px}.card{padding:5px;border-radius:14px}.cardtop{display:grid;gap:4px}.cardtop h3{font-size:clamp(.96rem,4.15vw,1.5rem);overflow-wrap:anywhere}.cardbody{padding:8px 3px 5px}.cardbody p,.tag,.read{font-size:13px;line-height:1.35}.media{border-radius:9px;padding:6%}.about-grid{grid-template-columns:1fr}.about-mark{display:none}}
 
-.sound-switch{font:600 13px/1.1 var(--body);border:1px solid #d5dacc;border-radius:999px;padding:7px 9px;min-height:35px;background:transparent;white-space:nowrap}.sound-switch:hover{background:#e5efd5}.sound-switch[aria-pressed=true]{background:#e8f5cf;border-color:#aec17e}.logo{flex-shrink:0}.nav-right{display:flex;align-items:center;gap:clamp(6px,2vw,22px)}.contact-heading .spark{font:600 clamp(2.7rem,11vw,9rem)/1 var(--head);border:0;background:transparent;padding:0;transform:rotate(var(--spark-angle,0deg));transition:transform .4s;touch-action:pan-y}.contact-heading .spark:active{scale:.93}
-@media(max-width:480px){.nav{gap:7px}.logo{font-size:clamp(15px,4.6vw,22px)}.nav nav{gap:8px}.nav nav a{font-size:12px}.nav nav .pill{padding:4px 7px;min-height:35px}.sound-switch{padding:5px 6px;font-size:11px}}
+.logo{flex-shrink:0}.nav-right{display:flex;align-items:center;gap:clamp(6px,2vw,22px)}.contact-heading .spark{font:600 clamp(2.7rem,11vw,9rem)/1 var(--head);border:0;background:transparent;padding:0;transform:rotate(var(--spark-angle,0deg));transition:transform .4s;touch-action:pan-y}.contact-heading .spark:active{scale:.93}
+@media(max-width:480px){.nav{gap:7px}.logo{font-size:clamp(15px,4.6vw,22px)}.nav nav{gap:8px}.nav nav a{font-size:12px}.nav nav .pill{padding:4px 7px;min-height:35px}}
 @media(prefers-reduced-motion:reduce){.hero-text,.reel,.section-on{animation:none!important}.contact-heading .spark{transition:none!important}}
 .role-note{color:#52574c;font-size:13px}.inquiry{margin-top:20px;max-width:670px}.inquiry summary{width:max-content;max-width:100%;cursor:pointer;font-weight:650}.inquiry form{padding-top:18px}.inquiry-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}.inquiry label{display:grid;gap:5px;font-weight:600}.inquiry .wide{grid-column:1/-1}.inquiry input,.inquiry textarea{font:inherit;color:var(--ink);border:1px solid #79924d;background:#f7f7f3;border-radius:9px;padding:10px 12px;min-width:0;width:100%}.inquiry textarea{min-height:100px;resize:vertical}.inquiry button{background:var(--ink);color:var(--chalk);margin-top:12px}.inquiry .help{font-size:14px;margin-top:10px}@media(max-width:620px){.inquiry-fields{grid-template-columns:1fr}}
 .about-mark{--dots-face:#20271c;line-height:0}.about-mark .dots-mark{width:clamp(3.8rem,11vw,8.25rem);height:auto}.contact-heading .spark{--dots-face:#d8f875;display:grid;place-items:center;line-height:0}.spark .dots-mark{width:clamp(3rem,11vw,8rem);height:auto}.links .whatsapp-link{background:#f7f7f3;border-color:#586c2f;color:#21271c}.links .whatsapp-link:hover{background:#21271c;color:#f7f7f3}.whatsapp-link svg{width:18px;height:18px;margin-right:.45em;flex-shrink:0}
+
+/* Motion */
+@keyframes mot-rise{from{transform:translate3d(0,108%,0) rotate(.8deg);opacity:.18}to{transform:none;opacity:1}}
+@keyframes mot-fadeup{from{transform:translateY(20px);opacity:0}to{transform:none;opacity:1}}
+@keyframes mot-folder{0%,100%{transform:none}44%{transform:translateY(7px) scaleY(.982)}72%{transform:translateY(-3px)}}
+@keyframes mot-photo{from{transform:translateY(12px) scale(.86) rotate(-8deg);opacity:0}to{transform:none;opacity:1}}
+@keyframes mot-letter{0%{transform:translateY(.34em) rotateX(-86deg);opacity:0}64%{transform:translateY(-.045em) rotateX(13deg)}100%{transform:none;opacity:1}}
+@keyframes mot-card{from{transform:translateY(27px) scale(.972);opacity:0}to{transform:none;opacity:1}}
+@keyframes mot-dialog{from{transform:translateY(17px) scale(.985);opacity:0}to{transform:none;opacity:1}}
+@keyframes mot-cover{from{transform:translateY(13px);opacity:0}to{transform:none;opacity:1}}
+@keyframes mot-pop{0%,100%{scale:1}44%{scale:1.09}72%{scale:.965}}
+@keyframes mot-blink{0%,45%,49%,100%{scale:1 1}47%{scale:1 .12}}
+.line-mask{display:block;overflow:clip;padding-block:.065em;margin-block:-.065em}.line-mask>*{display:block}.about h2 .line-mask{color:inherit}.about h2 .accent-line{color:#a8b997}.contact-letters{font:inherit!important;display:inline!important}.contact-letters>span{display:inline-block;font:inherit!important;transform-origin:50% 88%}.reel-stage .folder{transform-origin:center bottom}.folder>svg,.folder>i{transform-origin:center bottom}.contact-heading .spark{transition:transform .62s cubic-bezier(.2,.76,.24,1.18)}
+@media(prefers-reduced-motion:no-preference){
+.hero-text{animation:none}.hero-text .identity img{animation:mot-photo .65s cubic-bezier(.2,.78,.25,1) backwards}.hero-text .identity div{animation:mot-fadeup .5s .06s backwards}.hero h1 .line-mask>*{animation:mot-rise .83s cubic-bezier(.19,.78,.25,1) backwards}.hero h1 .line-mask:first-child>*{animation-delay:.09s}.hero h1 .line-mask:nth-child(2)>*{animation-delay:.21s}.hero .intro p{animation:mot-fadeup .65s .33s backwards}.hero .intro .pill{animation:mot-fadeup .58s .45s backwards}.reel{animation:mot-fadeup .88s .16s backwards}
+.reel-move .folder>svg,.reel-move .folder>i{animation:mot-folder .7s cubic-bezier(.2,.74,.23,1)}.reel-slide{transition:transform .75s cubic-bezier(.2,.74,.23,1),opacity .43s}
+.head-row.section-on,.about h2.section-on,.contact-heading.section-on{animation:none}.head-row.section-on>div{animation:mot-fadeup .64s backwards}.head-row.section-on>p{animation:mot-fadeup .63s .11s backwards}.card-on>.card{animation:mot-card .61s cubic-bezier(.18,.72,.2,1) calc(var(--card-order,0)*54ms) backwards}
+.about h2.section-on .line-mask>*{animation:mot-rise .75s cubic-bezier(.19,.78,.25,1) backwards}.about h2.section-on .line-mask:nth-child(2)>*{animation-delay:.12s}.about h2.section-on .line-mask:nth-child(3)>*{animation-delay:.24s}.contact-heading.section-on .contact-letters>span{animation:mot-letter .66s cubic-bezier(.2,.75,.25,1) calc(var(--letter)*37ms) backwards}
+#caseDialog[open]{animation:mot-dialog .38s cubic-bezier(.2,.75,.25,1) backwards}#caseDialog[open] .case .media{animation:mot-cover .54s .12s backwards}
+.dot-pop svg{animation:mot-pop .42s cubic-bezier(.2,.75,.25,1)}.dots-mark ellipse{transform-box:fill-box;transform-origin:center;animation:mot-blink 7s infinite}
+}
+@media(prefers-reduced-motion:no-preference) and (hover:hover){.reel-stage:hover .folder{transform:translateX(-50%) rotate(-.5deg) rotateX(-9deg) translateY(6px);transition:transform .55s}.card:hover{transform:translateY(-6px) rotate(-.35deg)}.card:hover .media img{transform:scale(1.065) translateY(-2px)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body id="atas">
 <a class="skip" href="#karya">Lewati navigasi</a>
-<header><div class="wrap nav"><a class="logo" href="#atas" aria-label="Iksan Maulana, ke awal">Portofolio</a><div class="nav-right"><nav aria-label="Navigasi utama"><a href="#karya">Karya</a><a href="#tentang">Tentang</a><a class="pill" href="#kontak">Kontak</a></nav><button class="sound-switch" id="soundSwitch" type="button" aria-pressed="false" hidden>Suara: mati</button></div></div><div class="scroll-meter" aria-hidden="true"></div></header>
+<header><div class="wrap nav"><a class="logo" href="#atas" aria-label="Iksan Maulana, ke awal">Portofolio</a><div class="nav-right"><nav aria-label="Navigasi utama"><a href="#karya">Karya</a><a href="#tentang">Tentang</a><a class="pill" href="#kontak">Kontak</a></nav></div></div><div class="scroll-meter" aria-hidden="true"></div></header>
 <main>
 <section class="hero"><div class="wrap hero-inner"><div class="hero-text">
 <div class="identity"><img src="foto.png" alt=""><div><p class="eyebrow">Iksan Maulana</p><small class="role-note">Web Developer</small></div></div>
-<h1>Website yang berguna.<em>Produk digital yang bisa dipakai.</em></h1>
+<h1><span class="line-mask"><span>Website yang berguna.</span></span><span class="line-mask"><em>Produk digital yang bisa dipakai.</em></span></h1>
 <div class="intro"><p>Saya mengembangkan website sekolah, platform belajar coding, dan alat digital untuk kebutuhan sehari-hari.</p><a class="pill" href="#kontak">Diskusikan proyek</a></div></div>
 <section class="reel" aria-label="Slideshow karya"><div class="reel-stage" id="stage"><div id="slides"></div>
 <button class="folder" type="button" id="featureOpen" aria-label="Buka studi kasus proyek yang dipilih"><svg aria-hidden="true" viewBox="0 0 440 210" preserveAspectRatio="none"><defs><linearGradient id="fog" x2=".24" y2="1"><stop stop-color="#c7ecdba9"/><stop offset=".47" stop-color="#3d8b73df"/><stop offset=".82" stop-color="#164c3aed"/><stop offset="1" stop-color="#10392d"/></linearGradient><linearGradient id="edge" x2=".8" y2="1"><stop stop-color="#fff"/><stop offset=".45" stop-color="#a0cdb5"/><stop offset=".79" stop-color="#3e6c58"/><stop offset="1" stop-color="#cce5ce"/></linearGradient></defs><path d="M29 4H145C174 4 177 40 207 40H410Q436 40 436 66V179Q436 206 409 206H29Q4 206 4 180V31Q4 4 29 4Z" fill="url(#fog)" stroke="url(#edge)" stroke-width="6"/></svg><strong>Portofolio</strong><span id="folderName">Codexa</span><i aria-hidden="true"></i></button></div>
@@ -51,8 +74,8 @@ h1{font-size:clamp(2.2rem,7.8vw,5rem);letter-spacing:-.052em;line-height:1.08;fo
 <div class="toolbar"><div class="filters" role="group" aria-label="Filter proyek"><button type="button" data-filter="all" aria-pressed="true">Semua</button><button type="button" data-filter="web" aria-pressed="false">Website &amp; aplikasi</button><button type="button" data-filter="content" aria-pressed="false">Konten</button></div><p class="count" id="count" aria-live="polite"></p></div>
 <div class="grid" id="grid"></div>
 </div></section>
-<section class="about" id="tentang"><div class="wrap about-grid"><div><p class="eyebrow">Cara saya bekerja</p><span class="about-mark" aria-hidden="true"><svg class="dots-mark" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><circle cx="50" cy="50" r="43" fill="currentColor"/><g fill="var(--dots-face)"><ellipse cx="39" cy="49" rx="4.6" ry="6.2"/><ellipse cx="61" cy="49" rx="4.6" ry="6.2"/><circle cx="36" cy="28" r="4" opacity=".34"/></g></svg></span></div><div><h2>Pahami kebutuhannya.<br>Bangun produknya.<br><span>Uji cara pakainya.</span></h2><p class="about-text">Saya Iksan Maulana, siswa Paket C di SKB 25 Jakarta Selatan. Saya mulai dari kebutuhan yang dekat dengan saya: informasi kelas yang tersebar, latihan coding yang butuh struktur, dan cara mengatur pekerjaan sehari-hari.</p><div class="music"><span>Di luar teknologi, saya suka gitar dan musik live.</span></div></div></div></section>
-<section class="contact" id="kontak"><div class="wrap"><p class="eyebrow">Kerja &amp; kolaborasi</p><div class="contact-heading"><h2 id="contactTitle">Mari ngobrol.</h2><button class="spark" id="spark" type="button" aria-label="Putar ikon Dots"><svg class="dots-mark" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><circle cx="50" cy="50" r="43" fill="currentColor"/><g fill="var(--dots-face)"><ellipse cx="39" cy="49" rx="4.6" ry="6.2"/><ellipse cx="61" cy="49" rx="4.6" ry="6.2"/><circle cx="36" cy="28" r="4" opacity=".34"/></g></svg></button></div><div class="links"><a class="pill whatsapp-link" href="https://wa.me/6288210741644" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.7a8.5 8.5 0 0 1-12.4 7.5L4 20.3l1.2-4A8.5 8.5 0 1 1 20.5 11.7Z"/><path d="M9.1 8.3c.4-.3.8-.2 1 .2l.7 1.6-.7 1c.6 1.1 1.5 2 2.6 2.6l1-.7 1.7.8c.4.2.4.6.2 1-1 1.5-3.5.5-5.3-1.2s-2.5-4.3-1.2-5.3Z"/></svg>WhatsApp</a><a class="pill" href="mailto:iksanmaulana5411@gmail.com">Kirim email</a><a class="pill" href="https://github.com/Iksantamfan">GitHub</a><a class="pill" href="https://instagram.com/pasifus_">Instagram</a><a class="pill" href="https://youtube.com/@BayangkanAjaID">YouTube</a></div><details class="inquiry"><summary>Isi formulir proyek</summary><form id="inquiryForm">
+<section class="about" id="tentang"><div class="wrap about-grid"><div><p class="eyebrow">Cara saya bekerja</p><span class="about-mark" aria-hidden="true"><svg class="dots-mark" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><circle cx="50" cy="50" r="43" fill="currentColor"/><g fill="var(--dots-face)"><ellipse cx="39" cy="49" rx="4.6" ry="6.2"/><ellipse cx="61" cy="49" rx="4.6" ry="6.2"/><circle cx="36" cy="28" r="4" opacity=".34"/></g></svg></span></div><div><h2><span class="line-mask"><span>Pahami kebutuhannya.</span></span><span class="line-mask"><span>Bangun produknya.</span></span><span class="line-mask accent-line"><span>Uji cara pakainya.</span></span></h2><p class="about-text">Saya Iksan Maulana, siswa Paket C di SKB 25 Jakarta Selatan. Saya mulai dari kebutuhan yang dekat dengan saya: informasi kelas yang tersebar, latihan coding yang butuh struktur, dan cara mengatur pekerjaan sehari-hari.</p><div class="music"><span>Di luar teknologi, saya suka gitar dan musik live.</span></div></div></div></section>
+<section class="contact" id="kontak"><div class="wrap"><p class="eyebrow">Kerja &amp; kolaborasi</p><div class="contact-heading"><h2 id="contactTitle" aria-label="Mari ngobrol."><span class="contact-letters"><span aria-hidden="true" style="--letter:0">M</span><span aria-hidden="true" style="--letter:1">a</span><span aria-hidden="true" style="--letter:2">r</span><span aria-hidden="true" style="--letter:3">i</span> <span aria-hidden="true" style="--letter:5">n</span><span aria-hidden="true" style="--letter:6">g</span><span aria-hidden="true" style="--letter:7">o</span><span aria-hidden="true" style="--letter:8">b</span><span aria-hidden="true" style="--letter:9">r</span><span aria-hidden="true" style="--letter:10">o</span><span aria-hidden="true" style="--letter:11">l</span><span aria-hidden="true" style="--letter:12">.</span></span></h2><button class="spark" id="spark" type="button" aria-label="Putar ikon Dots"><svg class="dots-mark" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><circle cx="50" cy="50" r="43" fill="currentColor"/><g fill="var(--dots-face)"><ellipse cx="39" cy="49" rx="4.6" ry="6.2"/><ellipse cx="61" cy="49" rx="4.6" ry="6.2"/><circle cx="36" cy="28" r="4" opacity=".34"/></g></svg></button></div><div class="links"><a class="pill whatsapp-link" href="https://wa.me/6288210741644" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.7a8.5 8.5 0 0 1-12.4 7.5L4 20.3l1.2-4A8.5 8.5 0 1 1 20.5 11.7Z"/><path d="M9.1 8.3c.4-.3.8-.2 1 .2l.7 1.6-.7 1c.6 1.1 1.5 2 2.6 2.6l1-.7 1.7.8c.4.2.4.6.2 1-1 1.5-3.5.5-5.3-1.2s-2.5-4.3-1.2-5.3Z"/></svg>WhatsApp</a><a class="pill" href="mailto:iksanmaulana5411@gmail.com">Kirim email</a><a class="pill" href="https://github.com/Iksantamfan">GitHub</a><a class="pill" href="https://instagram.com/pasifus_">Instagram</a><a class="pill" href="https://youtube.com/@BayangkanAjaID">YouTube</a></div><details class="inquiry"><summary>Isi formulir proyek</summary><form id="inquiryForm">
 <div class="inquiry-fields">
 <label>Nama<input name="name" autocomplete="name" required maxlength="100"></label>
 <label>Email<input type="email" name="email" autocomplete="email" required maxlength="160"></label>
@@ -66,10 +89,9 @@ const projects=[{"name": "Codexa", "category": "web", "tag": "Platform belajar",
 const $=id=>document.getElementById(id), dialog=$('caseDialog');
 let active=0, trigger=null;
 const sfx=(()=>{
-  const toggle=$('soundSwitch'), Audio=window.AudioContext||window.webkitAudioContext;
+  const Audio=window.AudioContext||window.webkitAudioContext;
   let ctx,main,noise,enabled=false,epoch=0;
   const last=new Map(), gap={intro:.8,slide:.19,folder:.45,hero:.5,ripple:.6,process:1,connect:1.3,star:.22};
-  const refresh=()=>{toggle.textContent=enabled?'Suara: nyala':'Suara: mati';toggle.setAttribute('aria-pressed',String(enabled));};
   function init(){
     if(ctx)return;
     ctx=new Audio();
@@ -110,41 +132,79 @@ const sfx=(()=>{
       if(!enabled||stamp!==epoch||document.hidden||ctx.state!=='running'||performance.now()-begin>300)return;
       const now=ctx.currentTime;
       if(now-(last.get(key)??-99)<gap[key])return;
+      if(['ripple','process','connect'].includes(key)&&now-(last.get('section')??-99)<.32)return;
+      if(['ripple','process','connect'].includes(key))last.set('section',now);
       last.set(key,now);build[key](now+.012);
       document.dispatchEvent(new CustomEvent('portfolio:sfx',{detail:key}));
     }catch{}
   }
-  toggle.hidden=!Audio;refresh();
-  toggle.addEventListener('click',async()=>{
-    if(enabled){enabled=false;epoch++;refresh();if(ctx){const t=ctx.currentTime;main.gain.setTargetAtTime(0,t,.015);}return;}
-    try{init();enabled=true;epoch++;refresh();main.gain.setTargetAtTime(.078,ctx.currentTime,.014);await play('intro');}catch{enabled=false;refresh();}
-  });
+  let introduced=false, resumePending=false;
+  function unlock(e){
+    if(!Audio||!e.isTrusted||document.hidden||resumePending||(enabled&&ctx?.state==='running'))return;
+    if(e.type==='pointerdown'&&e.pointerType&&e.pointerType!=='mouse')return;
+    try{
+      init();enabled=true;resumePending=true;
+      main.gain.setTargetAtTime(.075,ctx.currentTime,.012);
+      const resumed=ctx.state==='running'?Promise.resolve():ctx.resume();
+      resumed.then(()=>{
+        if(!introduced&&ctx.state==='running'){
+          introduced=true;
+          if(window.scrollY<160&&!e.target.closest?.('.reel, #karya, #tentang, #kontak'))play('intro');
+        }
+      }).catch(()=>{}).finally(()=>{resumePending=false;});
+      setTimeout(()=>{resumePending=false;},420);
+    }catch{resumePending=false;}
+  }
+  for(const type of ['pointerdown','pointerup','touchend','click','keydown'])document.addEventListener(type,unlock,{capture:true,passive:true});
   document.addEventListener('visibilitychange',()=>{if(!ctx)return;epoch++;main.gain.setTargetAtTime(document.hidden||!enabled?0:.078,ctx.currentTime,.017);});
   return {play};
 })();
 
 const featured=projects, stage=$('stage'), media=(p)=>p.image?'<img src="'+p.image+'" alt="'+p.alt+'">':'<span class="graphic" aria-hidden="true">'+p.name+'</span>';
-let stopped=matchMedia('(prefers-reduced-motion: reduce)').matches, hover=false, timer=null, down=null, lastSwipe=0;
+let stopped=matchMedia('(prefers-reduced-motion: reduce)').matches, hover=false, reelVisible=!('IntersectionObserver'in window), timer=null, down=null, lastSwipe=0;
 $('slides').innerHTML=featured.map((p,i)=>'<button class="reel-slide" type="button" data-reel="'+i+'" aria-label="Lihat proyek '+p.name+'"><span class="reel-caption">'+p.name+'<small>'+p.tag+'</small></span><span class="reel-image">'+media(p)+'</span></button>').join('');
 $('markers').innerHTML=featured.map((p,i)=>'<button data-slide="'+i+'" type="button" aria-label="Tampilkan '+p.name+'"></button>').join('')+'<button id="toggle" type="button"></button>';
+function reelMotion(){if(reducedMotion.matches)return;stage.classList.remove('reel-move');void stage.offsetWidth;stage.classList.add('reel-move');}
+const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
 function showFeature(){const t=featured[active];$('featureName').textContent=t.name;$('folderName').textContent=t.name;$('featureSummary').textContent=t.tag;[...document.querySelectorAll('[data-reel]')].forEach((b,i)=>{const d=(i-active+featured.length)%featured.length;b.dataset.pos=d===0?'center':d===1?'right':d===featured.length-1?'left':'off';b.tabIndex=d===0?0:-1;b.setAttribute('aria-hidden',String(d!==0));});document.querySelectorAll('[data-slide]').forEach((b,i)=>b.setAttribute('aria-current',String(i===active)));$('toggle').textContent=stopped?'Putar':'Jeda';$('toggle').setAttribute('aria-label',stopped?'Putar slideshow':'Jeda slideshow');}
-function resetTimer(){clearTimeout(timer);if(!stopped&&!hover&&!document.hidden&&!dialog.open)timer=setTimeout(()=>step(1),6200);}
-function step(n,manual=false){if(manual&&n)sfx.play('slide');active=(active+n+featured.length)%featured.length;showFeature();resetTimer();}
+function resetTimer(){clearTimeout(timer);if(!stopped&&!hover&&reelVisible&&!document.hidden&&!dialog.open)timer=setTimeout(()=>step(1),6200);}
+function step(n,manual=false){if(manual&&n)sfx.play('slide');if(n)reelMotion();active=(active+n+featured.length)%featured.length;showFeature();resetTimer();}
 $('prev').addEventListener('click',()=>step(-1,true));$('next').addEventListener('click',()=>step(1,true));
 $('featureOpen').addEventListener('click',e=>openCase(featured[active],e.currentTarget,'hero'));
 $('slides').addEventListener('click',e=>{const b=e.target.closest('[data-reel]');if(b&&Number(b.dataset.reel)===active)openCase(featured[active],b,'hero');});
-$('markers').addEventListener('click',e=>{if(e.target.id==='toggle'){stopped=!stopped;step(0);}else if(e.target.hasAttribute('data-slide')){const selected=Number(e.target.dataset.slide);if(selected!==active)sfx.play('slide');active=selected;step(0);}});
+$('markers').addEventListener('click',e=>{if(e.target.id==='toggle'){stopped=!stopped;step(0);}else if(e.target.hasAttribute('data-slide')){const selected=Number(e.target.dataset.slide);if(selected!==active){sfx.play('slide');reelMotion();}active=selected;step(0);}});
 stage.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){hover=true;resetTimer();}});stage.addEventListener('pointerleave',()=>{hover=false;resetTimer();});stage.addEventListener('pointerdown',e=>{if(e.pointerType==='touch')down=e.clientX;});stage.addEventListener('pointerup',e=>{if(down!==null&&Math.abs(e.clientX-down)>42){step(e.clientX<down?1:-1,true);lastSwipe=performance.now();}down=null;});stage.addEventListener('pointercancel',()=>down=null);stage.addEventListener('click',e=>{if(lastSwipe && performance.now()-lastSwipe<360){e.preventDefault();e.stopPropagation();}},true);
 document.addEventListener('visibilitychange',resetTimer);
 let meter=document.querySelector('.scroll-meter');function progress(){let max=document.documentElement.scrollHeight-window.innerHeight;meter.style.transform='scaleX('+(max>0?Math.min(1,Math.max(0,window.scrollY/max)):0)+')';}window.addEventListener('scroll',progress,{passive:true});window.addEventListener('resize',progress);progress();
-if('IntersectionObserver'in window){let io=new IntersectionObserver(items=>items.forEach(e=>{if(e.isIntersecting){e.target.classList.add('section-on');const cue=e.target.matches('.about h2')?'process':e.target.matches('.contact-heading')?'connect':'ripple';sfx.play(cue);}else{e.target.classList.remove('section-on');}}),{threshold:.18});document.querySelectorAll('.head-row,.about h2,.contact-heading').forEach(el=>io.observe(el));}
+if('IntersectionObserver'in window){
+  const view=new IntersectionObserver(([entry])=>{reelVisible=entry.isIntersecting;resetTimer();},{threshold:.2});view.observe(document.querySelector('.reel'));
+  const io=new IntersectionObserver(items=>items.forEach(({target,isIntersecting})=>{
+    if(!isIntersecting){target.classList.remove('section-on');return;}
+    target.classList.add('section-on');
+    const cue=target.matches('.about h2')?'process':target.matches('.contact-heading')?'connect':'ripple';
+    sfx.play(cue);
+  }),{threshold:.22});
+  document.querySelectorAll('.head-row,.about h2,.contact-heading').forEach(el=>io.observe(el));
+  if(!reducedMotion.matches){
+    const cards=new IntersectionObserver(items=>items.forEach(({target,isIntersecting})=>{
+      if(isIntersecting&&!target.hidden){target.classList.add('card-on');cards.unobserve(target);}
+    }),{threshold:.18});
+    queueMicrotask(()=>document.querySelectorAll('#grid article').forEach(el=>cards.observe(el)));
+  }
+}
+reducedMotion.addEventListener?.('change',e=>{if(e.matches){stopped=true;showFeature();resetTimer();}});
 $('grid').innerHTML=projects.map((p,i)=>'<article data-category="'+p.category+'"><button class="card" type="button" data-project="'+i+'" aria-label="Studi kasus '+p.name+'"><span class="media">'+media(p)+'</span><div class="cardbody"><div class="cardtop"><h3>'+p.name+'</h3><span class="tag">'+p.tag+'</span></div><p>'+p.short+'</p><span class="read">Baca studi kasus</span></div></button></article>').join('');
 $('grid').addEventListener('click',e=>{const b=e.target.closest('button[data-project]');if(b)openCase(projects[Number(b.dataset.project)],b);});
-function filter(key){document.querySelectorAll('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===key)));let n=0;document.querySelectorAll('[data-category]').forEach(el=>{el.hidden=key!=='all'&&el.dataset.category!==key;if(!el.hidden)n++;});$('count').textContent=n+' proyek';}
-document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>{if(b.getAttribute('aria-pressed')!=='true')sfx.play('ripple');filter(b.dataset.filter);}));
+function filter(key,animate=false){document.querySelectorAll('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===key)));let n=0;document.querySelectorAll('[data-category]').forEach(el=>{el.hidden=key!=='all'&&el.dataset.category!==key;if(!el.hidden){n++;el.style.setProperty('--card-order',Math.min(n-1,4));if(animate){el.classList.remove('card-on');void el.offsetWidth;el.classList.add('card-on');}}else el.classList.remove('card-on');});$('count').textContent=n+' proyek';}
+document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>{if(b.getAttribute('aria-pressed')!=='true')sfx.play('ripple');filter(b.dataset.filter,true);}));
 function openCase(p,btn,cue='folder'){sfx.play(cue);trigger=btn;$('caseContent').innerHTML='<p class="eyebrow">'+p.tag+'</p><h2 id="caseTitle">'+p.name+'</h2><p>'+p.short+'</p><figure class="media">'+media(p)+'</figure><dl><div><dt>Kebutuhan</dt><dd>'+p.need+'</dd></div><div><dt>Yang saya kerjakan</dt><dd>'+p.work+'</dd></div></dl><a class="pill" href="'+p.url+'" target="_blank" rel="noopener noreferrer">'+p.link+'</a>';dialog.showModal();resetTimer();dialog.scrollTop=0;}
 dialog.addEventListener('close',()=>{trigger?.focus();resetTimer();});dialog.addEventListener('click',e=>{if(e.target!==dialog)return;const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();});
-let spin=0;$('spark').addEventListener('click',()=>{spin+=38;$('spark').style.setProperty('--spark-angle',spin+'deg');sfx.play('star');});
+let spin=0;
+$('spark').addEventListener('click',()=>{
+  spin+=50;$('spark').style.setProperty('--spark-angle',spin+'deg');
+  $('spark').classList.remove('dot-pop');void $('spark').offsetWidth;$('spark').classList.add('dot-pop');
+  sfx.play('star');
+});
 $('contactTitle').addEventListener('click',()=>sfx.play('connect'));
 $('inquiryForm').addEventListener('submit',e=>{
  e.preventDefault();const d=new FormData(e.currentTarget),name=String(d.get('name')).trim(),reply=String(d.get('email')).trim(),subject=String(d.get('subject')).trim(),msg=String(d.get('message')).trim();
